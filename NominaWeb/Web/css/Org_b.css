@@ -1,0 +1,325 @@
+﻿:root {
+    --hrhleft: 470px;
+}
+
+html {
+}
+
+* {
+    padding: 0px;
+    margin: 0px;
+    border: none;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1987b3;
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-stretch: expanded;
+    font-weight: 600;
+}
+
+header, nav, footer {
+    display: block;
+    min-width: 100%;
+    margin: auto;
+    text-align: left;
+}
+
+header {
+    color: white;
+}
+
+    header h1 {
+        display: inline-block;
+        vertical-align: top;
+        margin-right: 1em;
+    }
+
+nav {
+    background-color: black;
+    color: white;
+    height: 50px;
+    padding: 1em;
+}
+
+div.content {
+    min-width: 1300px;
+    min-height: 900px;
+    position: relative;
+    background-color: #1987b3;
+    opacity: 0;
+}
+
+article.kid {
+    position: relative;
+    margin-top: 64px;
+}
+
+ul {
+    position: relative;
+    list-style: none;
+    padding: 0px;
+    text-align: center;
+}
+
+    ul li {
+        position: relative;
+    }
+
+a {
+    text-decoration: none;
+    color: white;
+    position: relative;
+}
+
+p.responsable {
+    background-color: black;
+    border: 1px solid white;
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+    z-index: 2;
+    border-radius: 20px;
+}
+
+/*MENU PRINCIPAL*/
+ul.root {
+    margin-top: 16px;
+    text-align: center;
+    z-index: 2;
+}
+
+    ul.root li {
+        width: 300px;
+        height: 100px;
+        margin: auto;
+        background-color: #17375E;
+        border: 1px solid white;
+        border-radius: 20px;
+    }
+
+        ul.root li a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding-top: 2em;
+        }
+
+        ul.root li p.responsable {
+            position: absolute;
+            width: 200px;
+            top: 85%;
+            left: 60%;
+        }
+
+/*MENU SEGUNDO NIVEL*/
+ul.branches {
+    display: block;
+    white-space: nowrap;
+}
+
+    ul.branches > li {
+        position: relative;
+        display: inline-block;
+        vertical-align: top;
+        width: 200px;
+        height: 100px;
+        margin-left: 32px;
+        background-color: #376092;
+        border: 1px solid white;
+        white-space: normal;
+        border-radius: 20px;
+    }
+
+    ul.branches li a {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 16px 16px 16px 16px;
+        text-align: center;
+    }
+
+    ul.branches li p.responsable {
+        position: absolute;
+        width: 200px;
+        top: 85%;
+        left: 10%;
+    }
+
+    /*CONECTOR VERTICAL MENU SEGUNDO NIVEL*/
+    ul.branches > li:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        display: block;
+        border-left: 1px solid white;
+        height: 32px;
+        top: -32px;
+    }
+
+/*MENU TERCER NIVEL*/
+ul.leaves {
+    white-space: normal;
+}
+
+    ul.leaves > li {
+        position: relative;
+        width: 200px;
+        height: 100px;
+        margin: 32px;
+        background-color: #4F81BD;
+        border: 1px solid white;
+        border-radius: 20px;
+    }
+
+    ul.leaves li a {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 16px 16px 16px 16px;
+        text-align: center;
+    }
+
+    ul.leaves li p.responsable {
+        position: absolute;
+        width: 200px;
+        top: 85%;
+        left: 10%;
+    }
+
+    /*CONECTOR HORIZONTAL MENU TERCER NIVEL*/
+    ul.leaves > li:before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: -17px;
+        width: 16px;
+        border-top: 1px solid white;
+        border-left: 1px solid white;
+        z-index: 0;
+    }
+
+/*CONECTORES FUERA DE LI*/
+
+
+hr.vertical {
+    width: 1px;
+    height: 1px;
+    background-color: white;
+    margin: auto;
+    position: absolute;
+    top: 200px;
+    left: 50%;
+}
+
+hr.horizontal {
+    width: 0px;
+    height: 1px;
+    background-color: white;
+    position: absolute;
+    top: -32px;
+    left: var(--hrhleft);
+}
+
+hr.vertical_x {
+    content: "";
+    position: absolute;
+    display: block;
+    left: 1em;
+    top: 98px;
+    height: 0px;
+    border-left: 1px solid white;
+    z-index: 1;
+    display: none;
+}
+
+/*MENU PARASTAFF*/
+ul.parastaff {
+    position: relative;
+    top: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 500px;
+    height: auto;
+    margin: 2em auto;
+}
+
+    ul.parastaff li {
+        width: 200px;
+        height: 90px;
+        position: relative;
+        margin-bottom: 1em;
+        border-radius: 20px;
+    }
+
+        ul.parastaff li:nth-child(even):before {
+            content: '';
+            border-top: 1px solid white;
+            position: absolute;
+            display: block;
+            left: -50px;
+            top: 50%;
+            width: 50px;
+        }
+
+        ul.parastaff li:nth-child(odd):before {
+            content: '';
+            border-top: 1px solid white;
+            position: absolute;
+            display: block;
+            left: 100%;
+            top: 50%;
+            width: 50px;
+        }
+
+        ul.parastaff li a {
+            font-size: 0.90em;
+            background-color: #376092;
+            border: 1px solid white;
+            padding: 1em;
+            height: 90px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 20px;
+        }
+
+        ul.parastaff li p.responsable {
+            position: absolute;
+            width: 200px;
+            top: 85%;
+            left: 10%;
+        }
+
+/*FOOTER CON BOTONES*/
+footer {
+    text-align: right;
+    margin-top: 1em;
+}
+
+#pdf {
+    background: #ebf1f6;
+    background: -moz-linear-gradient(top, #ebf1f6 0%, #abd3ee 50%, #89c3eb 51%, #d5ebfb 100%);
+    background: -webkit-linear-gradient(top, #ebf1f6 0%,#abd3ee 50%,#89c3eb 51%,#d5ebfb 100%);
+    background: linear-gradient(to bottom, #ebf1f6 0%,#abd3ee 50%,#89c3eb 51%,#d5ebfb 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebf1f6', endColorstr='#d5ebfb',GradientType=0 );
+    border-radius: 3px;
+    padding: 0.5em;
+    margin: 1em;
+    cursor: pointer;
+    border: 1px solid gray;
+    color: black;
+    z-index: 3;
+}
+
+#png {
+    width: 35px;
+    margin: 5px 10px 0 0;
+    cursor: pointer;
+}

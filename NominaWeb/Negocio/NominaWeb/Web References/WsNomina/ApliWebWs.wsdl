@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.berbahr.com/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://www.berbahr.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Devuelve los datos del aplicativo de nómina al portal web.</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.berbahr.com/">
+      <s:element name="SetRuta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="TrabId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Latitud" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Longitud" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="NumRuta" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="InstalacionId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="InstalacionEmp" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="InstalacionCent" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="InstalacionGrup" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Calle" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetRutaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetRutaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PutNomCalle">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="trabajadorrutaid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomCalle" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PutNomCalleResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetInstalacionId">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetInstalacionIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetInstalacionIdResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMinutosIntervaloRuta">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMinutosIntervaloRutaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMinutosIntervaloRutaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIdTraba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Contrasena" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIdTrabaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIdTrabaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNumRuta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="trab_id" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="fecha" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNumRutaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetNumRutaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUltimoRegistro">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="fecha" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="trab_id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUltimoRegistroResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUltimoRegistroResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SetRutaSoapIn">
+    <wsdl:part name="parameters" element="tns:SetRuta" />
+  </wsdl:message>
+  <wsdl:message name="SetRutaSoapOut">
+    <wsdl:part name="parameters" element="tns:SetRutaResponse" />
+  </wsdl:message>
+  <wsdl:message name="PutNomCalleSoapIn">
+    <wsdl:part name="parameters" element="tns:PutNomCalle" />
+  </wsdl:message>
+  <wsdl:message name="PutNomCalleSoapOut">
+    <wsdl:part name="parameters" element="tns:PutNomCalleResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInstalacionIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInstalacionId" />
+  </wsdl:message>
+  <wsdl:message name="GetInstalacionIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInstalacionIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMinutosIntervaloRutaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMinutosIntervaloRuta" />
+  </wsdl:message>
+  <wsdl:message name="GetMinutosIntervaloRutaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMinutosIntervaloRutaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIdTrabaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIdTraba" />
+  </wsdl:message>
+  <wsdl:message name="GetIdTrabaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIdTrabaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNumRutaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNumRuta" />
+  </wsdl:message>
+  <wsdl:message name="GetNumRutaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNumRutaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUltimoRegistroSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUltimoRegistro" />
+  </wsdl:message>
+  <wsdl:message name="GetUltimoRegistroSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUltimoRegistroResponse" />
+  </wsdl:message>
+  <wsdl:portType name="NominaWsSoap">
+    <wsdl:operation name="SetRuta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserta Ruta</wsdl:documentation>
+      <wsdl:input message="tns:SetRutaSoapIn" />
+      <wsdl:output message="tns:SetRutaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PutNomCalle">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Modificar Nombre calle</wsdl:documentation>
+      <wsdl:input message="tns:PutNomCalleSoapIn" />
+      <wsdl:output message="tns:PutNomCalleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInstalacionId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">InstalacionID</wsdl:documentation>
+      <wsdl:input message="tns:GetInstalacionIdSoapIn" />
+      <wsdl:output message="tns:GetInstalacionIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMinutosIntervaloRuta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Minutos Intervalo Ruta</wsdl:documentation>
+      <wsdl:input message="tns:GetMinutosIntervaloRutaSoapIn" />
+      <wsdl:output message="tns:GetMinutosIntervaloRutaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIdTraba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Id trabajador</wsdl:documentation>
+      <wsdl:input message="tns:GetIdTrabaSoapIn" />
+      <wsdl:output message="tns:GetIdTrabaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNumRuta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Id Ruta</wsdl:documentation>
+      <wsdl:input message="tns:GetNumRutaSoapIn" />
+      <wsdl:output message="tns:GetNumRutaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUltimoRegistro">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ultimo registro</wsdl:documentation>
+      <wsdl:input message="tns:GetUltimoRegistroSoapIn" />
+      <wsdl:output message="tns:GetUltimoRegistroSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="NominaWsSoap" type="tns:NominaWsSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SetRuta">
+      <soap:operation soapAction="http://www.berbahr.com/SetRuta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PutNomCalle">
+      <soap:operation soapAction="http://www.berbahr.com/PutNomCalle" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInstalacionId">
+      <soap:operation soapAction="http://www.berbahr.com/GetInstalacionId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMinutosIntervaloRuta">
+      <soap:operation soapAction="http://www.berbahr.com/GetMinutosIntervaloRuta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdTraba">
+      <soap:operation soapAction="http://www.berbahr.com/GetIdTraba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumRuta">
+      <soap:operation soapAction="http://www.berbahr.com/GetNumRuta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUltimoRegistro">
+      <soap:operation soapAction="http://www.berbahr.com/GetUltimoRegistro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="NominaWsSoap12" type="tns:NominaWsSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SetRuta">
+      <soap12:operation soapAction="http://www.berbahr.com/SetRuta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PutNomCalle">
+      <soap12:operation soapAction="http://www.berbahr.com/PutNomCalle" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInstalacionId">
+      <soap12:operation soapAction="http://www.berbahr.com/GetInstalacionId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMinutosIntervaloRuta">
+      <soap12:operation soapAction="http://www.berbahr.com/GetMinutosIntervaloRuta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdTraba">
+      <soap12:operation soapAction="http://www.berbahr.com/GetIdTraba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumRuta">
+      <soap12:operation soapAction="http://www.berbahr.com/GetNumRuta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUltimoRegistro">
+      <soap12:operation soapAction="http://www.berbahr.com/GetUltimoRegistro" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="NominaWs">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Devuelve los datos del aplicativo de nómina al portal web.</wsdl:documentation>
+    <wsdl:port name="NominaWsSoap" binding="tns:NominaWsSoap">
+      <soap:address location="http://localhost:13100/ApliWebWs.asmx" />
+    </wsdl:port>
+    <wsdl:port name="NominaWsSoap12" binding="tns:NominaWsSoap12">
+      <soap12:address location="http://localhost:13100/ApliWebWs.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

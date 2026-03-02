@@ -1,0 +1,11 @@
+ //1.3 INICIALIZA TOOLTIPS
+    $('[data-toggle="tooltip"]').tooltip({
+        trigger: 'hover'
+    });
+	
+	
+	$.validator.addMethod('customvalidatorname', function(value, element, parameters) {
+  return validationFunction();
+}, function(params, element) {
+  return errorMessageFunction();
+});

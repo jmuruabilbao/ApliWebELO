@@ -1,0 +1,338 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="InspiniaDesign.master.cs"   Inherits="inspinia_Design" %><!Doctype html>
+<html>
+<head runat="server" id="head3">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link runat="server" id="i_favicon" rel="icon" type="image/png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title runat="server"></title>
+    <link rel="stylesheet" href="/css/font-awesome.css" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/inspinia.css" />
+
+    <script type="text/javascript" src="/js/jquery-3.1.1.min.js"></script>
+    <script type="text/javascript" src="/js/popper.min.js"></script>
+    <script type="text/javascript" src="/js/bootstrap-3.3.7.min.js"></script>
+
+    <!--MetisMenu y SlimScroll-->
+    <script type="text/javascript" src="/js/inspiniaPlugins/metisMenu/metisMenu.min.js"></script>
+    <script type="text/javascript" src="/js/inspiniaPlugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+    <!--Inspinia-->
+    <script src="/js/inspinia.js"></script>
+
+    <!--Pace-->
+    <script src="/js/inspiniaPlugins/pace/pace.min.js"></script>
+
+    <!-- Selectpicker Bootstrap-->
+    <link rel="stylesheet" href="/css/bootstrap-select.min.css" />
+    <script type="text/javascript" src="/js/bootstrap-select.min.js"></script>
+
+    <!--Daterangepicker-->
+    <link rel="stylesheet" type="text/css" href="/css/daterangepicker.css" />
+    <script type="text/javascript" src="/js/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <%--<script type="text/javascript" src="/js/daterangepicker.min.js"></script>--%>
+
+    <!--Datatables que funciona-->
+    <%--<link rel="stylesheet" href="/css/assets/plugins/dataTables/datatables.min.css" />
+    <script src="/js/inspiniaPlugins/dataTables/datatables.min.js"></script>
+    <script type="text/javascript" src="/js/inspiniaPlugins/DataTablesFull/Buttons-1.5.4/js/buttons.html5.min.js"></script>--%>
+
+    
+    <link rel="stylesheet" href="/js/inspiniaPlugins/DataTablesFull/datatables.css" /> 
+    <link rel="style" type="text/css" href="/js/inspiniaPlugins/DataTablesFull/Buttons-1.5.4/css/buttons.bootstrap.min.css" />
+    
+    <script type="text/javascript" src="/js/inspiniaPlugins/DataTablesFull/datatables.js"></script>
+
+    <script type="text/javascript" src="/js/inspiniaPlugins/DataTablesFull/JSZip-2.5.0/jszip.min.js"></script>
+   
+    <script type="text/javascript" src="/js/inspiniaPlugins/DataTablesFull/Buttons-1.5.4/js/buttons.html5.min.js"></script>
+
+
+    <script type="text/javascript" src="/js/date-eu.js"></script>
+
+    <!--Toastr script-->
+    <link href="/css/toastr.min.css" rel="stylesheet">
+    <script src="/js/inspiniaPlugins/toastr/toastr.min.js"></script>
+
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-year-calendar/1.1.1/css/bootstrap-year-calendar.css" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker3.min.css" />
+    <script src="https://unpkg.com/bootstrap-datepicker@1.9.0/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://unpkg.com/bootstrap-datepicker@1.9.0/dist/locales/bootstrap-datepicker.es.min.js"></script>
+    <script src="/js/inspiniaPlugins/year-calendar/bootstrap-year-calendar.js"></script>
+    <script src="/js/inspiniaPlugins/year-calendar/bootstrap-year-calendar.es.js"></script>
+
+    <script src="http://anthonyterrien.com/demo/knob/jquery.knob.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <link href="/css/assets/plugins/sweetalert/sweetalert.css" rel="stylesheet">
+
+    <!-- Sweet alert -->
+    <script src="/js/inspiniaPlugins/sweetalert/sweetalert.min.js"></script>
+
+    <!-- ClockPicker -->
+    <link rel="stylesheet" href="http://weareoutman.github.io/clockpicker/dist/bootstrap-clockpicker.min.css">
+    <script src="http://weareoutman.github.io/clockpicker/dist/bootstrap-clockpicker.min.js"></script>
+
+    <script type="text/javascript" src="/js/validarInput.js"></script>
+    
+    
+    
+    <!-- Ladda style -->
+    <link href="/css/assets/plugins/ladda/ladda-themeless.min.css" rel="stylesheet">
+
+    <!-- Ladda -->
+    <script src="/js/inspiniaPlugins/ladda/spin.min.js"></script>
+    <script src="/js/inspiniaPlugins/ladda/ladda.min.js"></script>
+    <script src="/js/inspiniaPlugins/ladda/ladda.jquery.min.js"></script>
+
+
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700" rel="stylesheet">
+    <style>
+        body{
+            font-family: Nunito,sans-serif !important;
+        }
+        .dataTables_scrollBody
+        {
+         overflow-x:hidden !important;
+         overflow-y:auto !important;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            toastr.options = {
+                "closeButton": true,
+                "debug": false,
+                "progressBar": true,
+                "preventDuplicates": false,
+                "positionClass": "toast-top-right",
+                "onclick": null,
+                "showDuration": "400",
+                "hideDuration": "1000",
+                "timeOut": "4000",
+                "extendedTimeOut": "1000",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut"
+            }
+            var currentYear = moment().year(); // This Year
+
+            var currentYearStart = moment({
+                years: currentYear,
+                months: '0',
+                date: '1'
+            }); // 1st Jan this year
+
+            var currentYearEnd = moment({
+                years: currentYear,
+                months: '11',
+                date: '31'
+            }); // 31st Dec this year
+
+
+            $('#i_test').daterangepicker({
+                autoUpdateInput: true,
+                locale: {
+                    cancelLabel: 'Clear'
+                }
+            });
+
+            $('.dhfecha').each(function () {
+                let input = $(this);
+
+                input.daterangepicker({
+                    "autoApply": false,
+                    "maxDate": "31/12/" + (currentYear + 2),
+                    "minDate": "01/01/" + (currentYear - 2),
+                    "startDate": "01/01/" + currentYear,
+                    "endDate": "31/12/" + currentYear,
+                    "autoUpdateInput": false,
+                    "showDropdowns": false,
+                    "linkedCalendars": false,
+                    "showWeekNumbers": true,
+                    "alwaysShowCalendars": true,
+                    "locale": {
+                        "format": "DD/MM/YYYY",
+                        "separator": " - ",
+                        "applyLabel": "Aplicar",
+                        "cancelLabel": "Cancelar",
+                        "fromLabel": "Desde",
+                        "toLabel": "Hasta",
+                        "customRangeLabel": "Elegir Fechas",
+                        "daysOfWeek": ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"],
+                        "monthNames": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+                        "firstDay": 1,
+                        cancelLabel: 'Clear'
+                    },
+                    ranges: {
+                        'Últimos 7 días': [moment().subtract(6, 'days'), moment()],
+                        'Últimos 30 días': [moment().subtract(29, 'days'), moment()],
+                        'Este mes': [moment().startOf('month'), moment().endOf('month')],
+                        'Este año': [moment(currentYearStart), moment(currentYearEnd)]
+                    }
+                });
+            });
+
+            //$('.dhfecha').val('');
+
+            $('.dhfecha').on('apply.daterangepicker', function (ev, picker) {
+                $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+            });
+
+            $('.dhfecha').on('cancel.daterangepicker', function (ev, picker) {
+                $(this).val('');
+            });
+        });
+
+    </script>
+    <asp:ContentPlaceHolder ID="ScriptContainer" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+        #divDetalle {
+            display: none;
+        }
+
+        .form-control, .single-line {
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        #tablaDatos tbody tr {
+            cursor: pointer;
+        }
+
+        .highlighted {
+            border: 1px solid #f00;
+            box-shadow: 0px 0px 3px #f00;
+        }
+
+        table tbody tr.selected {
+            background-color: #B0BED9 !important;
+        }
+        div.minimalize-styl-2 {
+            width: 350px!important;
+            padding: 0;
+        }
+        .clockpicker-popover {
+            z-index: 999999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <%--<script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-36332934-8']);
+        _gaq.push(['_trackPageview']);
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script>--%>
+
+    <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+        <div class="navbar-header">
+            <%
+                string URL = "/Asp/Modulos/menu/menu.aspx";
+                if(_mn != null && _mn.login_datos.instalacion_datos.IdInstalacion == 129)
+                {
+                    URL = "/Asp/Modulos/menu/menufabricado.aspx";
+                    if(_mn.login_datos.PerfilGestionId == NominaWeb.ManagerNomina.TIPOUSUARIO_NORMAL || _mn.login_datos.PerfilGestionId == NominaWeb.ManagerNomina.TIPOUSUARIO_FABRICADO_RESPONSABLE)
+                    {
+                        URL = "/Asp/Modulos/menu/menu.aspx";
+                    }
+                }
+            %>
+
+<%--            <% if(_mn.login_datos.PerfilGestionId == NominaWeb.ManagerNomina.TIPOUSUARIO_NORMAL || _mn.login_datos.PerfilGestionId == NominaWeb.ManagerNomina.TIPOUSUARIO_FABRICADO_RESPONSABLE) { %>
+                <a id="aback" class="minimalize-styl-2 btn btn-primary" href="/Asp/Modulos/menu/menu.aspx" style="padding: 7px 12px;"><i class="fa fa-arrow-circle-left"></i></a>
+            <%}else{%>
+                <a id="aback" class="minimalize-styl-2 btn btn-primary" href="/Asp/Modulos/menu/menufabricado.aspx" style="padding: 7px 12px;"><i class="fa fa-arrow-circle-left"></i></a>
+            <%}%>
+                --%>
+            <a id="aback" class="minimalize-styl-2 btn btn-primary" href="<%=URL %>" style="padding: 7px 12px;"><i class="fa fa-arrow-circle-left"></i></a>
+
+            
+            <select id="slcClientes" class="minimalize-styl-2 selectpicker" data-live-search="true" style="display: inline-block; padding: 0;">
+                <%--<option value="-1">Escoger cliente</option>--%>
+            </select>
+            
+            <span style="font-weight: bold; font-size: 24px; display: inline-block; padding-top: 9px;"><%=Page.Title %></span>
+        </div>
+        <ul class="nav navbar-top-links navbar-right">
+            <li>
+                <%=_mn.login_datos.Login %>
+            </li>
+            <li>
+                <a href='<%= System.Configuration.ConfigurationManager.AppSettings["DefaultPorDefecto"] %>'>
+                    <i class="fa fa-sign-out"></i>Log out
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="wrapper" style="background-color: #f3f3f4;min-height: 85vh;">
+        <asp:ContentPlaceHolder ID="HtmlContainer" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+
+    <script>
+        $.ajaxSetup({
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                if (XMLHttpRequest.getResponseHeader('Expirado') === '1') {
+                    swal({
+                        title: "<%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "Sesión expirada")%>",
+                        text: "",
+                        type: "warning",
+                        showCancelButton: false,
+                        confirmButtonClass: "btn-danger",
+                        confirmButtonText: "<%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "Iniciar sesión")%>",
+                        closeOnConfirm: false,
+                        closeOnCancel: true
+                    }, function (isConfirm) {
+                        if (isConfirm) {
+                            window.location = '<%= System.Configuration.ConfigurationManager.AppSettings["DefaultPorDefecto"] %>';
+                        }
+                    });
+                }
+            }
+        });
+
+        $('.selectpicker').selectpicker();
+
+        $('#slcClientes').change(function () {
+            var $this = $(this);
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/DefaultBerbaHR.aspx/CambiaCliente",
+                data: "{NewValue:'" + $this.val() + "'}",
+                dataType: "json",
+                success: function (result) {
+                    window.location.reload();
+                }
+            });
+        });
+
+        $('[data-toggle="tooltip"]').tooltip();
+        $('.fecha').datepicker({
+            format: "dd/mm/yyyy",
+            weekStart: 1,
+            todayBtn: "linked",
+            language: "es",
+            todayHighlight: true,
+            forceParse: false
+        });
+    </script>
+</body>
+</html>

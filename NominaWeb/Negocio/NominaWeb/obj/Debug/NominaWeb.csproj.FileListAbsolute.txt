@@ -1,0 +1,452 @@
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.Excel.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Excel.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csprojResolveAssemblyReference.cache
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.Excel.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Excel.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csprojResolveAssemblyReference.cache
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\Z-JAVI\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Excel.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+E:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csprojResolveAssemblyReference.cache
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.AssemblyReference.cache
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CoreCompileInputs.cache
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CopyComplete
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\JAVI_VERANO2022\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.AssemblyReference.cache
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CoreCompileInputs.cache
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CopyComplete
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\Mega\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Excel.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Owin.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.CrystalReports.Engine.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll.config
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.pdb
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll.config
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.xml
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.CrystalReports.Engine.resources.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.Shared.resources.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.AssemblyReference.cache
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CoreCompileInputs.cache
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CopyComplete
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\Desarrollo\ApliWeb\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Excel.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Owin.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.CrystalReports.Engine.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll.config
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.pdb
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll.config
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.xml
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.CrystalReports.Engine.resources.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.Shared.resources.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CoreCompileInputs.cache
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CopyComplete
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\Desarrollo\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Owin.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.CrystalReports.Engine.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll.config
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.pdb
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll.config
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.xml
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.CrystalReports.Engine.resources.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.Shared.resources.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.AssemblyReference.cache
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CoreCompileInputs.cache
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.Up2Date
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\Users\Joseba Murua Bilbao\Downloads\BDyVISUAL\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll.config
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\NominaWeb.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MySql.Data.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Owin.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.VisualStudio.Tools.Applications.Runtime.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Tools.Common.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\office.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Office.Interop.SmartTag.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Vbe.Interop.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\stdole.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\BouncyCastle.Cryptography.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.CrystalReports.Engine.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\EPPlus.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Auth.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Core.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Gmail.v1.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Google.Apis.Oauth2.v2.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MailKit.dll.config
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.Core.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.AspNet.SignalR.SystemWeb.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Identity.Client.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Abstractions.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.IdentityModel.Clients.ActiveDirectory.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Host.SystemWeb.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Microsoft.Owin.Security.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.pdb
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\MimeKit.dll.config
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\Newtonsoft.Json.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Buffers.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.CodeDom.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Formats.Asn1.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Memory.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Text.Json.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\System.ValueTuple.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\CrystalDecisions.Shared.xml
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.CrystalReports.Engine.resources.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\bin\Debug\es\CrystalDecisions.Shared.resources.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.AssemblyReference.cache
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.CoreCompileInputs.cache
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.csproj.Up2Date
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.dll
+C:\Users\Joseba Murua Bilbao\source\repos\ApliWebELO\NominaWeb\Negocio\NominaWeb\obj\Debug\NominaWeb.pdb

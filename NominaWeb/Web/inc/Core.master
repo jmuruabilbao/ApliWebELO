@@ -1,0 +1,1971 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/inc/Design.master" AutoEventWireup="true"
+    CodeFile="Core.master.cs" Inherits="inc_Core" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<%@ MasterType VirtualPath="~/inc/Design.master" %>
+<%@ Register Assembly="System.Web.Entity, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+    Namespace="System.Web.UI.WebControls" TagPrefix="asp" %>
+<asp:Content ID="Content10" runat="server" ContentPlaceHolderID="ContentLogo">
+
+    <script type="text/javascript">(function (root, factory) { if (typeof exports === "object" && exports) { module.exports = factory } else if (typeof define === "function" && define.amd) { define(factory) } else { root.Mustache = factory } })(this, function () { var exports = {}; exports.name = "mustache.js"; exports.version = "0.7.2"; exports.tags = ["{{", "}}"]; exports.Scanner = Scanner; exports.Context = Context; exports.Writer = Writer; var whiteRe = /\s*/; var spaceRe = /\s+/; var nonSpaceRe = /\S/; var eqRe = /\s*=/; var curlyRe = /\s*\}/; var tagRe = /#|\^|\/|>|\{|&|=|!/; function testRe(re, string) { return RegExp.prototype.test.call(re, string) } function isWhitespace(string) { return !testRe(nonSpaceRe, string) } var isArray = Array.isArray || function (obj) { return Object.prototype.toString.call(obj) === "[object Array]" }; function escapeRe(string) { return string.replace(/[\-\[\]{}()*+?.,\\\^$|#\s]/g, "\\$&") } var entityMap = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "/": "&#x2F;" }; function escapeHtml(string) { return String(string).replace(/[&<>"'\/]/g, function (s) { return entityMap[s] }) } exports.escape = escapeHtml; function Scanner(string) { this.string = string; this.tail = string; this.pos = 0 } Scanner.prototype.eos = function () { return this.tail === "" }; Scanner.prototype.scan = function (re) { var match = this.tail.match(re); if (match && match.index === 0) { this.tail = this.tail.substring(match[0].length); this.pos += match[0].length; return match[0] } return "" }; Scanner.prototype.scanUntil = function (re) { var match, pos = this.tail.search(re); switch (pos) { case -1: match = this.tail; this.pos += this.tail.length; this.tail = ""; break; case 0: match = ""; break; default: match = this.tail.substring(0, pos); this.tail = this.tail.substring(pos); this.pos += pos }return match }; function Context(view, parent) { this.view = view; this.parent = parent; this.clearCache() } Context.make = function (view) { return view instanceof Context ? view : new Context(view) }; Context.prototype.clearCache = function () { this._cache = {} }; Context.prototype.push = function (view) { return new Context(view, this) }; Context.prototype.lookup = function (name) { var value = this._cache[name]; if (!value) { if (name === ".") { value = this.view } else { var context = this; while (context) { if (name.indexOf(".") > 0) { var names = name.split("."), i = 0; value = context.view; while (value && i < names.length) { value = value[names[i++]] } } else { value = context.view[name] } if (value != null) { break } context = context.parent } } this._cache[name] = value } if (typeof value === "function") { value = value.call(this.view) } return value }; function Writer() { this.clearCache() } Writer.prototype.clearCache = function () { this._cache = {}; this._partialCache = {} }; Writer.prototype.compile = function (template, tags) { var fn = this._cache[template]; if (!fn) { var tokens = exports.parse(template, tags); fn = this._cache[template] = this.compileTokens(tokens, template) } return fn }; Writer.prototype.compilePartial = function (name, template, tags) { var fn = this.compile(template, tags); this._partialCache[name] = fn; return fn }; Writer.prototype.compileTokens = function (tokens, template) { var fn = compileTokens(tokens); var self = this; return function (view, partials) { if (partials) { if (typeof partials === "function") { self._loadPartial = partials } else { for (var name in partials) { self.compilePartial(name, partials[name]) } } } return fn(self, Context.make(view), template) } }; Writer.prototype.render = function (template, view, partials) { return this.compile(template)(view, partials) }; Writer.prototype._section = function (name, context, text, callback) { var value = context.lookup(name); switch (typeof value) { case "object": if (isArray(value)) { var buffer = ""; for (var i = 0, len = value.length; i < len; ++i) { buffer += callback(this, context.push(value[i])) } return buffer } return value ? callback(this, context.push(value)) : ""; case "function": var self = this; var scopedRender = function (template) { return self.render(template, context) }; var result = value.call(context.view, text, scopedRender); return result != null ? result : ""; default: if (value) { return callback(this, context) } }return "" }; Writer.prototype._inverted = function (name, context, callback) { var value = context.lookup(name); if (!value || isArray(value) && value.length === 0) { return callback(this, context) } return "" }; Writer.prototype._partial = function (name, context) { if (!(name in this._partialCache) && this._loadPartial) { this.compilePartial(name, this._loadPartial(name)) } var fn = this._partialCache[name]; return fn ? fn(context) : "" }; Writer.prototype._name = function (name, context) { var value = context.lookup(name); if (typeof value === "function") { value = value.call(context.view) } return value == null ? "" : String(value) }; Writer.prototype._escaped = function (name, context) { return exports.escape(this._name(name, context)) }; function compileTokens(tokens) { var subRenders = {}; function subRender(i, tokens, template) { if (!subRenders[i]) { var fn = compileTokens(tokens); subRenders[i] = function (writer, context) { return fn(writer, context, template) } } return subRenders[i] } return function (writer, context, template) { var buffer = ""; var token, sectionText; for (var i = 0, len = tokens.length; i < len; ++i) { token = tokens[i]; switch (token[0]) { case "#": sectionText = template.slice(token[3], token[5]); buffer += writer._section(token[1], context, sectionText, subRender(i, token[4], template)); break; case "^": buffer += writer._inverted(token[1], context, subRender(i, token[4], template)); break; case ">": buffer += writer._partial(token[1], context); break; case "&": buffer += writer._name(token[1], context); break; case "name": buffer += writer._escaped(token[1], context); break; case "text": buffer += token[1]; break } } return buffer } } function nestTokens(tokens) { var tree = []; var collector = tree; var sections = []; var token; for (var i = 0, len = tokens.length; i < len; ++i) { token = tokens[i]; switch (token[0]) { case "#": case "^": sections.push(token); collector.push(token); collector = token[4] = []; break; case "/": var section = sections.pop(); section[5] = token[2]; collector = sections.length > 0 ? sections[sections.length - 1][4] : tree; break; default: collector.push(token) } } return tree } function squashTokens(tokens) { var squashedTokens = []; var token, lastToken; for (var i = 0, len = tokens.length; i < len; ++i) { token = tokens[i]; if (token[0] === "text" && lastToken && lastToken[0] === "text") { lastToken[1] += token[1]; lastToken[3] = token[3] } else { lastToken = token; squashedTokens.push(token) } } return squashedTokens } function escapeTags(tags) { return [new RegExp(escapeRe(tags[0]) + "\\s*"), new RegExp("\\s*" + escapeRe(tags[1]))] } exports.parse = function (template, tags) { template = template || ""; tags = tags || exports.tags; if (typeof tags === "string") tags = tags.split(spaceRe); if (tags.length !== 2) { throw new Error("Invalid tags: " + tags.join(", ")) } var tagRes = escapeTags(tags); var scanner = new Scanner(template); var sections = []; var tokens = []; var spaces = []; var hasTag = false; var nonSpace = false; function stripSpace() { if (hasTag && !nonSpace) { while (spaces.length) { tokens.splice(spaces.pop(), 1) } } else { spaces = [] } hasTag = false; nonSpace = false } var start, type, value, chr; while (!scanner.eos()) { start = scanner.pos; value = scanner.scanUntil(tagRes[0]); if (value) { for (var i = 0, len = value.length; i < len; ++i) { chr = value.charAt(i); if (isWhitespace(chr)) { spaces.push(tokens.length) } else { nonSpace = true } tokens.push(["text", chr, start, start + 1]); start += 1; if (chr === "\n") { stripSpace() } } } start = scanner.pos; if (!scanner.scan(tagRes[0])) { break } hasTag = true; type = scanner.scan(tagRe) || "name"; scanner.scan(whiteRe); if (type === "=") { value = scanner.scanUntil(eqRe); scanner.scan(eqRe); scanner.scanUntil(tagRes[1]) } else if (type === "{") { var closeRe = new RegExp("\\s*" + escapeRe("}" + tags[1])); value = scanner.scanUntil(closeRe); scanner.scan(curlyRe); scanner.scanUntil(tagRes[1]); type = "&" } else { value = scanner.scanUntil(tagRes[1]) } if (!scanner.scan(tagRes[1])) { throw new Error("Unclosed tag at " + scanner.pos) } if (type === "/") { if (sections.length === 0) { throw new Error('Unopened section "' + value + '" at ' + start) } var section = sections.pop(); if (section[1] !== value) { throw new Error('Unclosed section "' + section[1] + '" at ' + start) } } var token = [type, value, start, scanner.pos]; tokens.push(token); if (type === "#" || type === "^") { sections.push(token) } else if (type === "name" || type === "{" || type === "&") { nonSpace = true } else if (type === "=") { tags = value.split(spaceRe); if (tags.length !== 2) { throw new Error("Invalid tags at " + start + ": " + tags.join(", ")) } tagRes = escapeTags(tags) } } var section = sections.pop(); if (section) { throw new Error('Unclosed section "' + section[1] + '" at ' + scanner.pos) } return nestTokens(squashTokens(tokens)) }; var _writer = new Writer; exports.clearCache = function () { return _writer.clearCache() }; exports.compile = function (template, tags) { return _writer.compile(template, tags) }; exports.compilePartial = function (name, template, tags) { return _writer.compilePartial(name, template, tags) }; exports.compileTokens = function (tokens, template) { return _writer.compileTokens(tokens, template) }; exports.render = function (template, view, partials) { return _writer.render(template, view, partials) }; exports.to_html = function (template, view, partials, send) { var result = exports.render(template, view, partials); if (typeof send === "function") { send(result) } else { return result } }; return exports }());</script>
+    <script type="text/javascript">
+        <%
+        int Timeout = 7;
+        try
+        {
+            Timeout = Convert.ToInt32(new NominaWeb.ParametrosGenericos().ListaMaestroParametrosGenericos(_mn, " and a_parametros.nombre = 'TIEMPO_SESION' ")[0].Valor);
+        }
+        catch
+        {
+            Timeout = 180; //SEGUNDOS
+        }
+        %>
+        $(document).ready(function () {
+
+            var ImagenFondo = '<%= _mn != null ? _mn.login_datos.instalacion_datos.Logo : "-1" %>';
+            var ValorFondo = '<%= _mn != null ? _mn.login_datos.instalacion_datos.Fondo : "null" %>';
+            var colorB01 = '<%= _mn != null ? _mn.login_datos.instalacion_datos.colorB01 : "null" %>';
+            var colorB02 = '<%= _mn != null ? _mn.login_datos.instalacion_datos.colorB02 : "null" %>';
+            <%
+        if (_mn != null)
+        {
+            if ((_mn.login_datos.PerfilGestionId) == (NominaWeb.ManagerNomina.TIPOUSUARIO_PERSONAL))
+            {
+                try
+                {
+                    Timeout = Convert.ToInt32(new NominaWeb.ParametrosGenericos().ListaMaestroParametrosGenericos(_mn, " and a_parametros.nombre = 'TIEMPO_SESION_PERSONAL' ")[0].Valor);
+                }
+                catch
+                {
+                    Timeout = 360; //SEGUNDOS
+                }
+            }
+        }
+            %>
+
+            if (ImagenFondo != '-1') {
+                $('#imgLogo').prop('src', '/images/logos/<%= _mn != null ? _mn.login_datos.instalacion_datos.Logo : "" %>').show();
+
+                if ('<%= _mn != null ? _mn.login_datos.instalacion_datos.IdInstalacion : 0 %>' == '111') {
+                    $('html').css('background-color', '#081529');
+                }
+            } else {
+                if (ValorFondo == 'null' || ValorFondo == '') {
+                    //$('html').attr('style', 'background-image:linear-gradient(#8b9da9,#fff6e4) !important; background-repeat: repeat-x;background-color: #fff6e4;');
+                    $('html').attr('style', 'background-image:linear-gradient(#faf9fa,#faf9fa) !important; background-repeat: repeat-x;background-color: #fff6e4;');
+                } else {
+                    var _valor = ValorFondo.split('|');
+                    $('html').attr('style', 'background-image:linear-gradient(' + _valor[0] + ',' + _valor[1] + ') !important; background-repeat: repeat-x;background-color: ' + _valor[1] + ';');
+                }
+            }
+            console.log('Color: ' + colorB01);
+            if (colorB01 != undefined && colorB01 != '') {
+                $('[id$=Table3]').css('background-color', colorB01);
+                $('.medio_core_areatrabajo_programas').css('background-color', colorB02);
+            }
+
+
+            var digitos = "<%= _mn != null ? _mn.login_datos.instalacion_datos.DigitosTrab : 0 %>";
+            var tamano = 7 * digitos;
+            $('.inputTrabCod').css("width", tamano + "px");
+            $('.inputTrabCod').attr("maxlength", digitos);
+            if ($('#ModalConEmpresa')) {
+                $('#ModalConEmpresa').change(lupaTrabaConEmpresa);
+            }
+
+            $("[id$=favicon]").prop("href","/images/logos/<%= LogoArribaInicial != null ? LogoArribaInicial : "default.png" %>");
+
+            var digitosempr = "<%= _mn != null ? _mn.login_datos.instalacion_datos.DigitosEmpr : 0 %>";
+            var tamanoempr = 7 * digitosempr;
+            $('.inputEmprCod').css("width", tamanoempr + "px");
+            $('.inputEmprCod').attr("maxlength", digitosempr);
+
+            if ("<%= _mn != null ? _mn.login_datos.instalacion_datos.MostrarNot : "N" %>" == "S") {
+                generateItems(new Date());
+                $('[id$=DialogoNotificaciones]').dialog({
+                    autoOpen: false,
+                    modal: true,
+                    width: 900,
+                    open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("[id$=DialogoNotificaciones]").dialog('close'); }); }
+                });
+                $('.show-notifications').show();
+            } else {
+                $('.show-notifications').hide();
+            }
+
+            $('[id$=DialogoEnviarNotificacion]').dialog({
+                autoOpen: false,
+                modal: true,
+                width: 699,
+                title: 'Enviar notificación',
+                buttons: [
+                    {
+                        text: "Enviar",
+                        icon: "ui-icon-heart",
+                        click: function () {
+
+                            var _seguir = true;
+                            var Mensaje = $('#textarea_enviarnoti').val();
+
+                            if (Mensaje.length == 0) {
+                                _seguir = false;
+                                $().toastmessage('showErrorToast', 'Falta introducir el mensaje.');
+                            }
+
+                            if (_seguir) {
+                                $.ajax({
+                                    type: 'POST',
+                                    contentType: "application/json; charset=utf-8",
+                                    url: "/Asp/Modulos/Default.aspx/EnviarNotificacion",
+                                    data: "{" +
+                                        " Mensaje : '" + $('#textarea_enviarnoti').val() + "' " +
+                                        "}",
+                                    dataType: 'JSON',
+                                    success: function (response) {
+                                        if (response.d != "") {
+                                            $().toastmessage('showErrorToast', response.d);
+                                        } else {
+                                            $().toastmessage('showSuccessToast', 'Notificación enviada correctamente');
+                                        }
+                                    }
+                                });
+
+                                $(this).dialog("close");
+                            }
+                        }
+                    }
+                ],
+                open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("[id$=DialogoEnviarNotificacion]").dialog('close'); }); }
+            });
+
+            $('.valHora').blur(function () {
+                var valor = $(this).val();
+                var isValid = /^([0-1]?[0-9]|2[0-3]):?([0-5][0-9])(:[0-5][0-9])?$/.test(valor);
+
+                if (valor.length == 2 && valor < 24) {
+                    $(this).val(valor[0] + valor[1] + ':00').removeClass('errorBefore');
+                }
+
+                if (isValid && valor.length == 3) {
+                    $(this).val('0' + valor[0] + ':' + valor[1] + valor[2]).removeClass('errorBefore');
+                }
+
+                if (isValid && valor.length == 4) {
+                    $(this).val(valor[0] + valor[1] + ':' + valor[2] + valor[3]).removeClass('errorBefore');
+                }
+
+            });
+
+            $('.valFecha').blur(function () {
+                var valor = $(this).val();
+
+                if (valor.length == 8) {
+                    var isValid = /^(?:(?:(?:31(\/|-|\.)?(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)?(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)?0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)?(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{4}))?$/.test(valor);
+
+                    if (isValid) {
+                        if (valor.indexOf("/") == -1) {
+                            $(this).val(valor[0] + valor[1] + '/' + valor[2] + valor[3] + '/' + valor[4] + valor[5] + valor[6] + valor[7]).removeClass('errorBefore');
+                        }
+                    }
+                }
+            });
+        });
+
+        Date.prototype.addDays = function (days) {
+            var dat = new Date(this.valueOf());
+            dat.setDate(dat.getDate() + days);
+            return dat;
+        }
+
+        function refreshNotifications(items, today) {
+            items = items || [];
+            today = today || newDate();
+            var cssTransitionEnd = getTransitionEnd();
+            var container = $('#Campana');
+
+            items.forEach(function (item) {
+                item.isExpired = item.date < today.addDays(-1);
+
+                item.isToday = (item.date.getFullYear() === today.getFullYear()) &&
+                    (item.date.getMonth() === today.getMonth()) &&
+                    (item.date.getDate() === today.getDate());
+
+                item.formattedDate = function () {
+                    return strpad(this.date.getDate()) + '/' +
+                        strpad(this.date.getMonth() + 1) + '/' +
+                        this.date.getFullYear() + " " + timeToString(this.date);
+                };
+            });
+
+            items.sort(function (a, b) {
+                if (a.isExpired === b.isExpired) {
+                    return b.date - a.date;
+                } else {
+                    return (b.isExpired ? 0 : 1) - (a.isExpired ? 0 : 1);
+                }
+            });
+
+            var template =
+                '<div class="notifications js-notifications">' +
+              '<h3> <%= NominaWeb.ManagerNomina._elM.Traduce(_mn, "Notificaciones") %> </h3>' +
+                '<ul class="notifications-list">' +
+              '<li class="item no-data"> <%= NominaWeb.ManagerNomina._elM.Traduce(_mn, "No tienes notificaciones") %> </li>' +
+                '{{#items}}' +
+                '<li class="item js-item {{#isExpired}}expired{{/isExpired}}" data-id="{{id}}">' +
+                '<div class="details">' +
+                '<span class="title">{{title}}</span>' +
+                '<span class="date">{{formattedDate}}</span>' +
+                '</div>' +
+                '<button type="button" class="button-default button-dismiss js-dismiss">×</button>' +
+                '</li>' +
+                '{{/items}}' +
+                '</ul>' +
+                <%
+        if (_mn != null)
+        {
+            NominaWeb.TrabajadoresCP _trabLogin = new NominaWeb.TrabajadoresCP().Get_TrabajadorCP(_mn, _mn.login_datos.Trab_id);
+            if (_mn.login_datos.PerfilGestionId == NominaWeb.ManagerNomina.TIPOUSUARIO_PERSONAL || _trabLogin.PuedeComunicar == "S")
+            {
+            %>
+                '<a href="#" id="btnEnviarNotif" class="show-all"> <%= NominaWeb.ManagerNomina._elM.Traduce(_mn, "Enviar notificación") %> </a>'
+            <%
+            }
+        }
+                %>
+            '</div>';
+
+            $('.js-show-notifications').click(function () {
+                $('.js-show-notifications').toggleClass('active').blur();
+            });
+
+            container
+                .append(Mustache.render(template, {
+                    items: items
+                }))
+                .find('.js-count').attr('data-count', items.length).html(items.length).end()
+                .on('click', '.js-dismiss', function (event) {
+                    var item = $(event.currentTarget).parents('.js-item');
+                    var NotiId = $(event.currentTarget).parents('.js-item').attr("data-id");
+
+                    $.ajax({
+                        type: 'POST',
+                        contentType: "application/json; charset=utf-8",
+                        url: "/Asp/Modulos/Default.aspx/NotificacionLeida",
+                        data: "{NotiId:'" + NotiId + "'}",
+                        dataType: 'JSON',
+                        success: function (response) {
+
+                            var removeItem = function () {
+                                item[0].removeEventListener(cssTransitionEnd, removeItem, false);
+                                item.remove();
+
+                                /* update notifications' counter */
+                                var countElement = container.find('.js-count');
+                                var prevCount = +countElement.attr('data-count');
+                                var newCount = prevCount - 1;
+                                countElement
+                                    .attr('data-count', newCount)
+                                    .html(newCount);
+
+                                if (newCount === 0) {
+                                    countElement.remove();
+                                    container.find('.js-notifications').addClass('empty');
+                                }
+                            }
+
+                            item[0].addEventListener(cssTransitionEnd, removeItem, false);
+                            item.addClass('dismissed');
+                            return true;
+                        }
+                    });
+                })
+                .on('click', '.js-item .details', function (event) {
+                    var NotiId = $(event.currentTarget).parents('.js-item').attr("data-id");
+
+                    $.ajax({
+                        type: 'POST',
+                        contentType: "application/json; charset=utf-8",
+                        url: "/Asp/Modulos/Default.aspx/Get_Notificacion",
+                        data: "{NotiId:'" + NotiId + "'}",
+                        dataType: 'JSON',
+                        success: function (response) {
+                            console.log(response.d);
+
+                            var _fecha = response.d.FechaStr;
+                            var _hora = response.d.HoraStr;
+
+                            $('[id$=DialogoNotificaciones').dialog({ title: response.d.Asunto });
+                            $('[id$=N_TxtFechaHora').text(_fecha + "  " + _hora);
+                            $('[id$=N_TxtCuerpo]').html(response.d.Cuerpo);
+
+
+                            let fecha = response.d.Asunto.substring(0, 10);
+                            let year = fecha.split('/')[2];
+                            let mes = fecha.split('/')[1];
+                            let dia = fecha.split('/')[0];
+                            let codTrab = response.d.Cuerpo.substring(0, 15).split('-')[1];
+                            if (typeof codTrab === 'undefined') {
+                                codTrab = response.d.Cuerpo.substring(0, 15).split('|')[1];
+                            }
+                            codTrab = codTrab.split(" ")[0].trim();
+                            <%--console.log(fecha);
+                            console.log(codTrab);
+                            console.log("<%=NominaWeb.ManagerNomina.TIPOUSUARIO_NORMAL%>");
+                            console.log("<%=_mn.login_datos.PerfilGestionId%>");--%>
+                            $('#DivIrGestionarSolicitudes a').remove();
+
+                            console.log("aaaa");
+                            /*aqui*/
+                            <%--if (<%=_mn%> != null) {
+                                console.log("aa");--%>
+                            <%--(<%= _mn != null ?_mn.login_datos.PerfilGestionId : -1%>) == (<%=NominaWeb.ManagerNomina.TIPOUSUARIO_PERSONAL%>)--%>
+                               <%--if ("<%=_mn.login_datos.PerfilGestionId != NominaWeb.ManagerNomina.TIPOUSUARIO_NORMAL%>" == "False" && typeof codTrab !== 'undefined' && typeof year !== 'undefined'--%>
+                            if ("<%= _mn != null ?_mn.login_datos.PerfilGestionId : -1%> == <%=NominaWeb.ManagerNomina.TIPOUSUARIO_PERSONAL%>" == "False" && typeof codTrab !== 'undefined' && typeof year !== 'undefined'
+                                && typeof mes !== 'undefined' && typeof dia !== 'undefined') {
+                                /*$('#DivIrGestionarSolicitudes').append('<a href="/Asp/Modulos/Portal/GestionarSolicitudes.aspx?Trabajador=' + codTrab + '&Dia=' + year + '&Mes=' + mes + '&Year=' + dia + '&DesdeNotificacion=S" target="_black">Gestionar Solicitud</a>');*/
+                                $('#DivIrGestionarSolicitudes').append('<a href="/Asp/Modulos/Portal/GestionarSolicitudes.aspx?Trabajador=' + codTrab + '&Dia=' + year + '&Mes=' + mes + '&Year=' + dia + '&DesdeNotificacion=S" target="">Gestionar Solicitud</a>');
+                            }
+                            //}
+
+
+                            $.ajax({
+                                type: 'POST',
+                                contentType: "application/json; charset=utf-8",
+                                url: "/Asp/Modulos/Default.aspx/Get_Documentos",
+                                data: "{NotiId:'" + NotiId + "'}",
+                                dataType: 'JSON',
+                                success: function (response) {
+
+                                    $('[id$=N_ListaDocumentos] li').remove();
+
+                                    $('[id$=DialogoNotificaciones] li').unbind("click");
+
+                                    for (var i = 0; i < response.d.length; i++) {
+                                        $('[id$=N_ListaDocumentos]').append('<li data-id="' + response.d[i].Identificador + '" > ' + response.d[i].Nombre + ' </li>');
+                                    }
+
+
+                                    $('[id$=DialogoNotificaciones] li').click(function () {
+                                        var DocumentoId = $(this).attr('data-id');
+
+
+                                        $.ajax({
+                                            type: 'POST',
+                                            contentType: "application/json; charset=utf-8",
+                                            url: "/Asp/Modulos/Default.aspx/Download_Documento",
+                                            data: "{DocumentoId:'" + DocumentoId + "'}",
+                                            dataType: 'JSON',
+                                            success: function (response) {
+                                                console.log(response.d);
+
+                                                window.open('/Save/Tmp/' + response.d, '_blank');
+                                            }
+                                        });
+                                    });
+
+                                    $('[id$=DialogoNotificaciones]').dialog("open");
+                                }
+                            });
+
+                        }
+                    });
+                })
+                .on('click', '#btnEnviarNotif', function () {
+                <% if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["InstId"].ToString()) == 112)
+        { %>
+                    window.location.href = "/Asp/Modulos/portal/EnviarNotificacionesMaier.aspx";
+                <% }
+        else
+        { %>
+                    window.location.href = "/Asp/Modulos/portal/EnviarNotificaciones.aspx";
+                <%} %>
+                    //$('#textarea_enviarnoti').val('');
+                    //$('[id$=DialogoEnviarNotificacion]').dialog("open");
+                });
+            //.on('click', '.js-notifications h3', function (event) {
+            //    window.open('/Asp/Modulos/Admin/Notificaciones.aspx', '_blank');
+            //});
+        }
+
+
+        function generateItems(today) {
+
+            var R = new Array();
+
+            $.ajax({
+                type: 'POST',
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/Get_Notificaciones",
+                data: "{}",
+                dataType: 'JSON',
+                success: function (response) {
+                    for (var i = 0; i < response.d.length; i++) {
+                        var _fecha = response.d[i].FechaStr.split("/");
+                        var _horas = response.d[i].HoraStr.split(":");
+                        R.push({ id: response.d[i].NotificacionUsuarioId, title: response.d[i].Asunto, date: new Date(_fecha[2], _fecha[1] - 1, _fecha[0], _horas[0], _horas[1]) });
+                    }
+                    refreshNotifications(R, today);
+                }
+            });
+        }
+
+        function addMinutes(date, minutes) {
+            return new Date(date.getTime() + minutes * 60000);
+        }
+
+        function timeToString(date) {
+            if (date) {
+                var hh = date.getHours();
+                var mm = date.getMinutes();
+
+                // ASI devuelve horas en formato 24H
+                return (hh < 10 ? '0' : '') + hh.toString() + ':' + (mm < 10 ? '0' : '') + mm.toString();
+
+                /* Asi devuelve hora en formato 12 horas AM/PM */
+                //var ap = hh >= 12 ? 'PM' : 'AM';
+                //hh = (hh >= 12) ? (hh - 12) : hh;
+                //hh = (hh === 0) ? 12 : hh;
+                //return (hh < 10 ? '0' : '') + hh.toString() + ':' +
+                //  (mm < 10 ? '0' : '') + mm.toString() + ' ' + ap;
+            }
+            return null;
+        }
+
+        function strpad(num) {
+            if (parseInt(num) < 10) {
+                return '0' + parseInt(num);
+            } else {
+                return parseInt(num);
+            }
+        }
+
+        function getTransitionEnd() {
+            var supportedStyles = window.document.createElement('fake').style;
+            var properties = {
+                'webkitTransition': {
+                    'end': 'webkitTransitionEnd'
+                },
+                'oTransition': {
+                    'end': 'oTransitionEnd'
+                },
+                'msTransition': {
+                    'end': 'msTransitionEnd'
+                },
+                'transition': {
+                    'end': 'transitionend'
+                }
+            };
+
+            var match = null;
+            Object.getOwnPropertyNames(properties).forEach(function (name) {
+                if (!match && name in supportedStyles) {
+                    match = name;
+                    return;
+                }
+            });
+
+            return (properties[match] || {}).end;
+        }
+
+    </script>
+
+
+    <!-- LOGO EMPRESA -->
+    <asp:Table ID="Table3" runat="server" CssClass="tablaCabecera" Style="width: 100%; background-color: grey; color: white;">
+        <asp:TableRow>
+            <asp:TableCell HorizontalAlign="Left" Style="padding-left: 20px; width: 35%;">
+                <asp:Label ID="LbPrograma" runat="server"></asp:Label>
+                <i id="ImgAtras" style="cursor: pointer; padding-right: 15px;" class="fa-solid fa-circle-arrow-left"></i>
+                <asp:Label ID="LbCabe" runat="server" CssClass="textocabecera"></asp:Label>
+                <%--<asp:Image ID="ImgAtras" runat="server" ImageUrl="~/images/back.png" Style="width: 25px; margin-right: 10px; vertical-align: unset; cursor: pointer;" />--%>
+            </asp:TableCell>
+            <asp:TableCell HorizontalAlign="Center" ID="TituloCabecera">
+                <asp:Label ID="Label1" runat="server"></asp:Label>
+
+                <asp:Label ID="Label2" runat="server" Style="vertical-align: super; font-size: 25px;"><%=default_barra_gris%></asp:Label>
+                <%--<asp:Label ID="Label2" runat="server">Nire Irizar</asp:Label>--%>
+            </asp:TableCell>
+            <asp:TableCell HorizontalAlign="Right" Style="padding-right: 20px; width: 35%;">
+                <table>
+                    <tr>
+                        <td>
+                            <asp:Image ID="ImgLg" runat="server" Visible="false" Style="height: 63px; width: auto; float: left;" />
+                        </td>
+                        <td>
+                            <asp:Label runat="server" ID="LabDrpEmpresa" CssClass="labelInput">
+                                <asp:DropDownList ID="DrpEmpresa" runat="server" CssClass="inputCabecera"
+                                    OnSelectedIndexChanged="DrpEmpresa_SelectedIndexChanged" AutoPostBack="true"
+                                    ViewStateMode="Enabled">
+                                </asp:DropDownList>
+                            </asp:Label>
+                        </td>
+                        <td id="otrosDrops"></td>
+                        <td>
+                            <asp:Image ID="ImgLeng" runat="server" ImageUrl="~/images/core/Idioma.png" ToolTip="Idioma" Style="padding: 3px;"  Visible="false" />
+                        </td>
+                        <td>
+                            <asp:ImageButton ID="ImgHO" runat="server" ImageUrl="~/images/core/InicioHome.png" ToolTip="Inicio" OnClick="AccesoHome_Click"  Visible="false"/>
+                        </td>
+                        <td>
+                            <asp:ImageButton ID="ImgCP" runat="server" ImageUrl="~/images/core/InicioC.png" ToolTip="Inicio Control de Presencia" OnClick="AccesoCP_Click" Visible="false" />
+                        </td>
+                        <td>
+                            <asp:ImageButton ID="ImgPO" runat="server" ImageUrl="~/images/core/InicioP.png" ToolTip="Inicio Portal" OnClick="AccesoPO_Click" Visible="false" />
+                        </td>
+                        <td>
+                            <span id="titulonomtrab" style="padding-right: 10px; letter-spacing: 1px;"><%= _mn != null 
+                                                                                                           ? !string.IsNullOrEmpty(_mn.login_datos.DatosLogin.Nombre) 
+                                                                                                           ?_mn.login_datos.DatosLogin.Nombre:_mn.login_datos.Descripcion
+                                                                                                           : "" %></span>
+                        </td>
+                        <td>
+                            <%if (_mn != null)
+                                { %>
+                            <%if (_mn.login_datos.instalacion_datos.IdInstalacion == 129)
+                                { %>
+                            <a href="/Asp/Modulos/Portal/Buzon.aspx">
+                                <img src="/images/comments.png" style="height: 30px; padding-top: 3px;" title="Buzón de sugerencias" />
+                            </a>
+                            <%} %>
+                            <%} %>
+                        </td>
+                        <td id="Campana">
+                            <%if (_mn != null)
+                                { %>
+                            <%if (_mn.login_datos.instalacion_datos.MostrarNot == "S")
+                                { %>
+                            <button type="button" class="button-default show-notifications js-show-notifications">
+                                <i class="fa-regular fa-bell" style="color: white;"></i>
+                                <div class="notifications-count js-count"></div>
+                            </button>
+                            <%} %>
+                            <%} %>
+                        </td>
+                        <td>
+                            <asp:LinkButton ID="ImgSE" runat="server" ToolTip="Cerrar sesión" OnClick="AccesoCerrar_Click">
+                           <i style="padding-left:10px;" class="fa-solid fa-power-off"></i>
+                            </asp:LinkButton>
+                        </td>
+                    </tr>
+                </table>
+
+                <ul id="menuLenguajes">
+                    <li>
+                        <asp:ImageButton ID="LnkId1" runat="server" ImageUrl="~/images/core/t_idioma/Spain.png" AlternateText="ES" ToolTip="ES" OnClick="LnkId1_Click" />
+                    </li>
+                    <li>
+                        <asp:ImageButton ID="LnkId2" runat="server" ImageUrl="~/images/core/t_idioma/BasqueCountry.png" AlternateText="EU" ToolTip="EU" OnClick="LnkId2_Click" />
+                    </li>
+                    <li>
+                        <asp:ImageButton ID="LnkId3" runat="server" ImageUrl="~/images/core/t_idioma/UnitedKingdom.png" AlternateText="EN" ToolTip="EN" OnClick="LnkId3_Click" />
+                    </li>
+                    <%--<li> <asp:LinkButton ID="" runat="server" OnClick="LnkId1_Click" Text="Eu" CssClass="LinkDescarga" /> </li>
+                    <li> <asp:LinkButton ID="LnkId2" runat="server" OnClick="LnkId2_Click" Text="Es" CssClass="LinkDescarga" /> </li>
+                    <li> <asp:LinkButton ID="LnkId3" runat="server" OnClick="LnkId3_Click" Text="Es" CssClass="LinkDescarga" /> </li>--%>
+                </ul>
+            </asp:TableCell>
+        </asp:TableRow>
+    </asp:Table>
+    <div id="divModalLupaConEmpresa" class="modalLupa">
+        <p>
+            <asp:Label runat="server" Text="Empresa"></asp:Label>
+            <select id="ModalConEmpresa" class="loadEmpresas"></select>
+        </p>
+        <table id="tablaModalConEmpresa" class="display ocultarCelda">
+            <thead>
+                <tr>
+                    <th style="display: none">Id</th>
+                    <th class="LbCodigo"></th>
+                    <th class="LbNombre"></th>
+                    <th>Estatus</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    <div id="divModalLupa" class="modalLupa">
+        <div>
+            <table id="tablaModal" class="display">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th class="LbCodigo"></th>
+                        <th class="LbNombre"></th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="divModalLupaDH" class="modalLupa">
+        <div>
+            <table id="tablaModalDH" class="display">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th class="LbCodigo"></th>
+                        <th class="LbNombre"></th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <asp:Panel runat="server" ID="ModalDialogo" Style="display: none;">
+        <table id="ModalTablaTraba" class="ocultarCelda">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th><%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "Código") %></th>
+                    <th><%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "Nombre") %></th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </asp:Panel>
+
+    <asp:Panel runat="server" ID="DialogoNotificaciones" Style="display: none;">
+        <p style="text-align: right;">
+
+            <asp:Label runat="server" ID="N_TxtFechaHora"></asp:Label>
+
+        </p>
+        <div>
+            <div style="width: 50%; float: left;">
+                <span id="N_TxtCuerpo"></span>
+            </div>
+            <div id="DivIrGestionarSolicitudes" style="width: 50%; float: right;">
+                <%--<button class="btn btn-primary">Ir</button>--%>
+            </div>
+        </div>
+
+
+        <ul id="N_ListaDocumentos">
+        </ul>
+    </asp:Panel>
+
+    <asp:Panel runat="server" ID="DialogoEnviarNotificacion" Style="display: none;">
+        <p>
+            <asp:Label runat="server" Text="Mensaje"></asp:Label>
+        </p>
+        <p>
+            <textarea id="textarea_enviarnoti" style="width: 100%; min-width: 100%; max-width: 100%; min-height: 120px;"></textarea>
+        </p>
+    </asp:Panel>
+
+    <style>
+        #DivIrGestionarSolicitudes a {
+            background-color: #5c9ccc;
+            color: white;
+            padding: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        [id$=DialogoNotificaciones] p, [id$=DialogoEnviarNotificacion] p {
+            margin: 0;
+        }
+
+        #N_ListaDocumentos li {
+            cursor: pointer;
+        }
+
+            #N_ListaDocumentos li:hover {
+                text-decoration: underline;
+            }
+
+        #menuLenguajes, #menuImagenes {
+            /*float: right;
+            list-style: none;
+            padding: 0;
+            margin: 0px 0;*/
+            height: 18px;
+        }
+
+            #menuLenguajes li, #menuImagenes li {
+                display: block;
+                float: left;
+            }
+
+            #menuLenguajes input {
+                width: 30px;
+            }
+
+        #menuLenguajes {
+            display: none;
+        }
+
+        #menuImagenes img {
+            cursor: pointer;
+        }
+
+        .modalLupa th:nth-child(1), .modalLupa th:nth-child(4), .modalLupa td:nth-child(1), .modalLupa td:nth-child(4) {
+            display: none;
+        }
+
+        .modalLupaJavi th:nth-child(1), .modalLupaJavi td:nth-child(1) {
+            display: none;
+        }
+
+        #divDialogoFondoSesion {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            opacity: 0.9;
+            position: absolute;
+            z-index: 998;
+        }
+
+        #divDialogoSesion {
+            -webkit-animation-name: add;
+            animation-name: add;
+            -webkit-animation-duration: .4s;
+            animation-duration: .4s;
+            -webkit-animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-animation-fill-mode: forwards;
+            animation-fill-mode: forwards;
+            background: #fff;
+            width: 400px;
+            height: 120px;
+            border-radius: 3px;
+            position: absolute;
+            left: calc(50% - 200px);
+            top: calc(50% - 100px);
+            box-shadow: 0 -1px 0 #e5e5e5, 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.24);
+            padding: 16px;
+            color: #212121;
+            z-index: 999;
+            opacity: 1;
+        }
+
+            #divDialogoSesion h3 {
+                margin: 0;
+                font-size: 20px;
+                height: 24px;
+                line-height: 24px;
+            }
+
+            #divDialogoSesion p {
+                margin: 16px 0;
+            }
+
+            #divDialogoSesion .action-group {
+                width: 100%;
+                height: 40px;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+            }
+
+                #divDialogoSesion .action-group a {
+                    float: right;
+                    font-family: inherit;
+                    background: transparent;
+                    border: none;
+                    outline: none;
+                    cursor: pointer;
+                    font-size: 16px;
+                    margin-left: 8px;
+                    padding-right: 16px;
+                    color: #03a9f4;
+                }
+
+        @-webkit-keyframes add {
+            0% {
+                -webkit-transform: scale(0.1);
+                transform: scale(0.1);
+                opacity: 0;
+            }
+
+            100% {
+                -webkit-transform: scale(1);
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes add {
+            0% {
+                -webkit-transform: scale(0.1);
+                transform: scale(0.1);
+                opacity: 0;
+            }
+
+            100% {
+                -webkit-transform: scale(1);
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        /* [id$=titulonomtrab]{
+            text-transform:lowercase;
+        }
+        [id$=titulonomtrab]:first-letter{
+            text-transform:uppercase;
+        }*/
+        [id$=LbCabe], [id$=titulonomtrab], [id$=TituloCabecera] {
+            text-transform: uppercase;
+        }
+
+        [id$=Table3] {
+            height: 40px;
+        }
+        /* Small devices (portrait tablets and large phones, 600px and up) */
+        @media only screen and (min-width: 300px) {
+            [id$=LbCabe], [id$=titulonomtrab], [id$=TituloCabecera] {
+                font-size: 12px !important;
+            }
+
+            [id$=ImgSE], [id$=ImgAtras] {
+                font-size: 15px !important;
+            }
+        }
+        /* Medium devices (landscape tablets, 768px and up) */
+        @media only screen and (min-width: 768px) {
+            [id$=LbCabe], [id$=titulonomtrab], [id$=TituloCabecera] {
+                font-size: 18px !important;
+            }
+
+            [id$=ImgSE], [id$=ImgAtras], [id$=Campana] > button > i {
+                font-size: 18px !important;
+            }
+        }
+        /* Large devices (laptops/desktops, 992px and up) */
+        @media only screen and (min-width: 992px) {
+            [id$=LbCabe], [id$=titulonomtrab], [id$=TituloCabecera] {
+                font-size: 18px !important;
+            }
+        }
+        /* Extra large devices (large laptops and desktops, 1200px and up) */
+        @media only screen and (min-width: 1200px) {
+            [id$=LbCabe], [id$=titulonomtrab], [id$=TituloCabecera] {
+                font-size: 18px !important;
+            }
+
+            [id$=ImgSE], [id$=ImgAtras], [id$=Campana] > button > i {
+                font-size: 20px !important;
+            }
+        }
+    </style>
+
+    <script type="text/javascript">
+
+        $('.show-notifications').hide();
+
+        //carga el drop de empresas de la lupa
+        function load_Empresas() {
+            $.ajax({
+                type: "POST", contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/Get_Empresas",
+                data: "{}",
+                dataType: "json", success: function (response) {
+                    $('.loadEmpresas option').remove(); $('.loadEmpresas').each(function () {
+                        for (var i = 0; i < response.d.length; i++) {
+                            $(this).append("<option value='" + response.d[i].Id + "'>" + response.d[i].Empresa + ' - ' + response.d[i].Nombre + "</option>");
+                        }
+                    });
+                    $('#ModalConEmpresa option').filter(function (i, e) { return $(e).val() == $('[id$=DrpEmpresa] option:selected').val(); }).prop('selected', 'selected');
+                }
+            });
+        }
+
+        var delay = (function () {
+            var timer = 0;
+            return function (callback, ms) {
+                clearTimeout(timer);
+                timer = setTimeout(callback, ms);
+            };
+        })();
+
+
+        function listarDocumentos(event) {
+            var table = $('#tablaDocumentos').DataTable();
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/ListarDocumentos",
+                data: "{Origen:'" + event.data.Origen + "', OrigenId:'" + ClaveActual + "'}",
+                dataType: "json",
+                success: function (response) {
+                    if (response.d.length > 0) {
+                        var str = '[';
+                        for (var i = 0; i < response.d.length; i++) {
+                            str += '["' + response.d[i].Identificador + '","' + response.d[i].NombreFichero.replace('.encrypt', '') + '","' + response.d[i].Nombre + '"],';
+                        }
+                        str = str.substr(0, str.length - 1) + "]";
+                        var dato = $.parseJSON(str);
+
+                    } else {
+                        var str = '[["", "Ningún documento disponible según la selección", ""]]';
+                        var dato = $.parseJSON(str);
+                    }
+
+                    table.clear().draw();
+                    $('#tablaDocumentos').DataTable({
+                        "aaSorting": [[0, "asc"]],
+                        "language": currentLang,
+                        "bSortClasses": false,
+                        "bPaginate": false,
+                        "bLengthChange": false,
+                        "bFilter": true,
+                        "bSort": true,
+                        "bInfo": true,
+                        "bJQueryUI": true,
+                        "bDeferRender": true,
+                        "bAutoWidth": true,
+                        destroy: true,
+                        scrollY: "400px",
+                        "iDisplayLength": 20,
+                        data: dato
+                    });
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error durante el listado. Inténtelo de nuevo más tarde.");
+                }
+
+            });
+
+            $('#divModalDocumentos').dialog({
+                // autoOpen: false,
+                modal: true,
+                width: 500,
+                height: 600,
+                show: {
+                    effect: "fade",
+                    duration: 300
+                },
+                hide: {
+                    effect: "fade",
+                    duration: 300
+                },
+                title: $('.selected').children('td:nth-child(2)').html() + " - " + $('.selected').children('td:nth-child(3)').html(),
+                open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("#divModalDocumentos").dialog('close'); }); }
+
+            });
+        }
+
+        function descargarDocumento() {
+            var id = $(this).closest('tr').children('td:nth-child(1)').html();
+            var fichero = $(this).closest('tr').children('td:nth-child(2)').html();
+
+            if (id != "") {
+                if ((<%= _mn != null ?_mn.login_datos.PerfilGestionId : -1%>) == (<%=NominaWeb.ManagerNomina.TIPOUSUARIO_PERSONAL%>)) {
+                    $('#divDialogoDocumento').html("¿Descargar o Eliminar documento?");
+                    $('#divDialogoDocumento').dialog({
+                        closeOnEscape: false,
+                        resizable: false,
+                        modal: true,
+                        open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("#divDialogoDocumento").dialog("close"); }); },
+                        buttons: [{
+                            text: "Borrar",
+                            click: function () {
+                                $('#divDialogo').html("¿Seguro?");
+                                $("#divDialogo").dialog({
+                                    resizable: false,
+                                    height: "auto",
+                                    width: 400,
+                                    modal: true,
+                                    buttons: {
+                                        "Borrar": function () {
+                                            borrarDocumento(id, fichero);
+                                            $().toastmessage('showSuccessToast', 'Documento borrado.');
+                                            $('#divDialogo').dialog("close");
+                                            $('#divDialogoDocumento').dialog("close");
+                                            $("#divModalDocumentos").dialog("close");
+                                        },
+                                    "<%= NominaWeb.ManagerNomina._elM.Traduce(_mn, "Cerrar") %>": function () {
+                                            $(this).dialog("close");
+                                        }
+                                    }
+                                });
+                                //borrarDocumento(id, fichero);
+                                //$().toastmessage('showSuccessToast', 'Documento borrado.');
+                                //$(this).dialog("close");
+                                //$("#divModalDocumentos").dialog("close");
+                            }
+                        }, {
+                                text: "Descargar",
+                                click: function () {
+                                    abrirDocumento(id, fichero);
+                                    $(this).dialog("close");
+                                    $("#divModalDocumentos").dialog("close");
+                                }
+                            }]
+                    });
+                } else {
+                    abrirDocumento(id, fichero);
+                }
+            }
+        }
+
+        function abrirDocumento(id, fichero) {
+            var DocumentoId = "";
+            var NombreFicheroSeleccionado = "";
+
+            // Revisar FRAN 'undefined'
+            if (typeof fichero === "undefined") {
+                DocumentoId = $(this).closest('tr').children('td:nth-child(1)').html();
+                NombreFicheroSeleccionado = $(this).closest('tr').children('td:nth-child(2)').html();
+            } else {
+                DocumentoId = id;
+                NombreFicheroSeleccionado = fichero;
+            }
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/DesencriptaFichero",
+                data: "{" +
+                    " DocumentoId   : '" + DocumentoId + "', " +
+                    " NombreFichero : '" + NombreFicheroSeleccionado + ".encrypt" + "' " +
+                    "}",
+                dataType: "json",
+                success: function (response) {
+                    if (response.d.indexOf('.pdf') == -1) {
+                        window.open('/Save/Tmp/' + response.d, '_blank');
+                    } else {
+                        var options = { pdfOpenParams: { pagemode: "thumbs", navpanes: 0, toolbar: 0, statusbar: 0, view: "FitV" } };
+                        var myPDF = PDFObject.embed('/Save/Tmp/' + response.d, "#divDialogo", options);
+
+                        $("#divDialogo").dialog({
+                            resizable: false,
+                            modal: true,
+                            title: NombreFicheroSeleccionado,
+                            width: 800,
+                            height: 600,
+                            buttons: {
+                            "<%= NominaWeb.ManagerNomina._elM.Traduce(_mn, "Descargar") %>": function () {
+                                    window.open('/Save/Tmp/' + response.d, '_blank');
+                                },
+                            "<%= NominaWeb.ManagerNomina._elM.Traduce(_mn, "Cerrar") %>": function () {
+                                    $(this).dialog("close");
+                                }
+                            },
+                            open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("#divDialogo").dialog('close'); }); }
+                        });
+                    }
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error  al abrir el documento.");
+                }
+            });
+        }
+
+        function borrarDocumento(id, fichero) {
+            var DocumentoId = id;
+            var NombreFicheroSeleccionado = fichero;
+            if ((typeof DocumentoId === "undefined") && (typeof NombreFicheroSeleccionado === "undefined")) {
+                DocumentoId = $(this).closest('tr').children('td:nth-child(1)').html();
+                NombreFicheroSeleccionado = $(this).closest('tr').children('td:nth-child(2)').html();
+            }
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/BorrarFichero",
+                data: "{" +
+                    " DocumentoId   : '" + DocumentoId + "', " +
+                    " NombreFichero : '" + NombreFicheroSeleccionado + ".encrypt" + "' " +
+                    "}",
+                dataType: "json",
+                success: function (response) {
+                    console.log("Borrado con éxito.")
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error  al abrir el documento.");
+                }
+            });
+        }
+
+        //LUPA CON EMPRESA
+        function lupaTrabaConEmpresa() {
+            var table = $('#tablaModalConEmpresa').DataTable();
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/LupaTrabajadoresConEmpresa",
+                data: "{Empresa:'" + $('#ModalConEmpresa option:selected').val() + "'}",
+                dataType: "json",
+                success: function (response) {
+                    if (response.d.length > 0) {
+                        var str = '[';
+                        for (var i = 0; i < response.d.length; i++) {
+                            str += '["' + response.d[i].Trab_id + '", "' + response.d[i].Codigo + '", "' + response.d[i].ApellidosyNombre + '", "' + response.d[i].Trat + '"],';
+                        }
+                        str = str.substr(0, str.length - 1) + "]";
+                        var dato = $.parseJSON(str);
+                    }
+
+                    table.clear().draw();
+                    $('#tablaModalConEmpresa').DataTable({
+                        "aaSorting": [[3, "asc"]],
+                        "fnRowCallback": function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+                            //SI EL TRABAJADOR ESTA DADO DE BAJA
+                            if (aData[3] == "2") {
+                                $('td', nRow).css('background-color', '#ffd8ce');
+                            }
+                        },
+                        "columnDefs": [{ "type": "numeric-comma", targets: 0 }, { "width": "15%", "targets": 1 }],
+                        "language": currentLang,
+                        "bSortClasses": false,
+                        "bPaginate": false,
+                        "bLengthChange": false,
+                        "bFilter": true,
+                        "bSort": true,
+                        "bInfo": true,
+                        "bJQueryUI": true,
+                        "bDeferRender": true,
+                        "bAutoWidth": true,
+                        destroy: true,
+                        scrollY: "400px",
+                        "iDisplayLength": 20,
+                        data: dato
+                    });
+
+                    $('#divModalLupaConEmpresa').dialog('open');
+
+                    $('#tablaModalConEmpresa').DataTable().columns.adjust().draw();
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error durante el listado. Inténtelo de nuevo más tarde.");
+                }
+            });
+
+            $('#divModalLupaConEmpresa').dialog({
+                autoOpen: false,
+                modal: true,
+                width: 500,
+                height: 600,
+                show: {
+                    effect: "fade",
+                    duration: 300
+                },
+                hide: {
+                    effect: "fade",
+                    duration: 300
+                },
+                open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("#divModalLupaConEmpresa").dialog('close'); }); }
+
+            });
+
+            $('#tablaModalConEmpresa tbody').on('click', 'tr', function () {
+                $('#inputTrabId').val($(this).children('td:nth-child(1)').html());
+                $('#inputTrabCod').val($(this).children('td:nth-child(2)').html());
+                $('#inputTrabNom').val($(this).children('td:nth-child(3)').html());
+
+                $('input').removeClass('errorBefore');
+                $('#divModalLupaConEmpresa ').dialog('close');
+
+                $('#inputTrabCod, #inputTrabNom').addClass('correcto');
+                setTimeout(function () {
+                    $('#inputTrabCod, #inputTrabNom').removeClass('correcto');
+                }, 500);
+            });
+        }
+
+        //LUPA SIN EMPRESA
+        function lupaTrabaConNombre() {
+            var $this = $(this);//lupa
+            var inputNom = $this.prev('input[type=text]');//Input Nombre
+            var nomId = inputNom.attr('id');//Id Nombre
+            var inputCod = inputNom.prev('input[type=text]');//Input Codigo
+            var codId = inputCod.attr('id');//Id Codigo
+            var inputId = inputCod.prev('input[type=hidden]');//Input ID
+            var idId = inputId.attr('id');//Id ID
+
+
+            var table = $('#tablaModal').DataTable();
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/LupaTrabajadores",
+                data: "{AltaOMod:'" + ClaveActual + "'}",
+                dataType: "json",
+                success: function (response) {
+                    if (response.d.length > 0) {
+                        var str = '[';
+                        for (var i = 0; i < response.d.length; i++) {
+                            str += '["' + response.d[i].Trab_id + '", "' + response.d[i].Codigo + '", "' + response.d[i].ApellidosyNombre + '", "' + response.d[i].Trat + '"],';
+                        }
+                        str = str.substr(0, str.length - 1) + "]";
+                        var dato = $.parseJSON(str);
+                    }
+
+                    table.clear().draw();
+                    $('#tablaModal').DataTable({
+                        "aaSorting": [[3, "asc"]],
+                        "fnRowCallback": function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+                            //SI EL TRABAJADOR ESTA DADO DE BAJA
+                            if (aData[3] == "2") {
+                                $('td', nRow).css('background-color', '#ffd8ce');
+                            }
+                        },
+                        "columnDefs": [{ "type": "numeric-comma", targets: 1 }, { "width": "10%", "targets": 1 }],
+                        "language": currentLang,
+                        "bSortClasses": false,
+                        "bPaginate": false,
+                        "bLengthChange": false,
+                        "bFilter": true,
+                        "bSort": true,
+                        "bInfo": true,
+                        "bJQueryUI": true,
+                        "bDeferRender": true,
+                        "bAutoWidth": true,
+                        destroy: true,
+                        scrollY: "400px",
+                        "iDisplayLength": 20,
+                        data: dato
+                    });
+
+                    $('#divModalLupa').dialog('open');
+
+                    $('#tablaModal').DataTable().columns.adjust().draw();
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error durante el listado. " +
+                        "Inténtelo de nuevo más tarde.");
+                }
+            });
+
+            $('#divModalLupa').dialog({
+                autoOpen: false,
+                modal: true,
+                width: 500,
+                height: 600,
+                show: {
+                    effect: "fade",
+                    duration: 300
+                },
+                hide: {
+                    effect: "fade",
+                    duration: 300
+                },
+                open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("#divModalLupa").dialog('close'); }); }
+
+            });
+
+            $('#tablaModal tbody').off();
+
+            $('#tablaModal tbody').on('click', 'tr', function () {
+
+                $('#' + idId).val($(this).children('td:nth-child(1)').html());
+                $('#' + codId).val($(this).children('td:nth-child(2)').html());
+                $('#' + nomId).val($(this).children('td:nth-child(3)').html());
+
+                $('input').removeClass('errorBefore');
+                $('#divModalLupa ').dialog('close');
+
+                $('#' + codId).addClass('correcto');
+                $('#' + nomId).addClass('correcto');
+                setTimeout(function () {
+                    $('#' + codId).removeClass('correcto');
+                    $('#' + nomId).removeClass('correcto');
+                }, 500);
+            });
+        }
+
+        var idText;
+
+        //Lupa DESDE/HASTA
+        function lupaTrabaDH(debaja) {
+            if (debaja.data) {
+                var marcardebaja = debaja.data.param1;
+            } else {
+                marcardebaja = false;
+            }
+
+            var $this = $(this);
+            idText = $this.prev('input[type=text]').attr('id');
+
+            var table = $('#tablaModalDH').DataTable();
+
+            var Desde = "";
+            var Hasta = "";
+
+            $($this.closest('p').children('input')).each(function (e, index) {
+
+                if ($(this).attr('id').toLocaleLowerCase().indexOf('desde') > -1) {
+                    if ($(this).val().length > 0) {
+                        Desde = $(this).val();
+                    } else {
+                        Desde = -1;
+                    }
+                }
+
+                if ($(this).attr('id').toLocaleLowerCase().indexOf('hasta') > -1) {
+                    if ($(this).val().length > 0) {
+                        Hasta = $(this).val();
+                    } else {
+                        Hasta = -1;
+                    }
+                }
+            });
+
+            var DesdeHasta = (idText.toLowerCase().indexOf('desde') > -1) ? 'Desde' : 'Hasta';
+            var CodEmpresa = $('[id$=DrpEmpresa] option:selected').val();
+
+            if (typeof CodEmpresa === "undefined") {
+                if (typeof $('#selectEmpresas option:selected').val() !== "undefined") {
+                    CodEmpresa = $('#selectEmpresas option:selected').val();
+                } else {
+                    CodEmpresa = <%= _mn != null ? _mn.login_datos.empresa_actual : -1 %>;
+                }
+            }
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Asp/Modulos/Default.aspx/LupaTrabajadoresDH",
+                data: "{" +
+                    " AltaOMod   :'" + ClaveActual + "', " +
+                    " Desde      :'" + Desde + "', " +
+                    " Hasta      :'" + Hasta + "', " +
+                    " DesdeHasta :'" + DesdeHasta + "', " +
+                    " CodEmpresa :'" + CodEmpresa + "'  " +
+                    "}",
+                dataType: "json",
+                success: function (response) {
+                    if (response.d.length > 0) {
+                        var str = '[';
+                        for (var i = 0; i < response.d.length; i++) {
+                            str += '["' + response.d[i].Id + '", "' + response.d[i].Codigo + '", "' + response.d[i].ApellidosyNombre + '", "' + response.d[i].Trat + '"],';
+                        }
+                        str = str.substr(0, str.length - 1) + "]";
+                        var dato = $.parseJSON(str);
+                    }
+
+                    table.clear().draw();
+
+                    if (marcardebaja != true) {
+
+                        $('#tablaModalDH').DataTable({
+                            "aaSorting": [[3, "asc"]],
+                            "fnRowCallback": function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+                                //SI EL TRABAJADOR ESTA DADO DE BAJA
+                                if (aData[3] == "2") {
+                                    $('td', nRow).css('background-color', '#ffd8ce');
+                                }
+                            },
+                            "columnDefs": [{ "type": "numeric-comma", targets: 1 }, { "width": "10%", "targets": 1 }],
+                            "language": currentLang,
+                            "bSortClasses": false,
+                            "bPaginate": false,
+                            "bLengthChange": false,
+                            "bFilter": true,
+                            "bSort": true,
+                            "bInfo": true,
+                            "bJQueryUI": true,
+                            "bDeferRender": true,
+                            "bAutoWidth": true,
+                            destroy: true,
+                            scrollY: "400px",
+                            "iDisplayLength": 20,
+                            data: dato
+                        });
+                    } else {
+                        $('#tablaModalDH').DataTable({
+                            "aaSorting": [[1, "asc"]],
+                            "columnDefs": [{ "type": "numeric-comma", targets: 1 }, { "width": "10%", "targets": 1 }],
+                            "language": currentLang,
+                            "bSortClasses": false,
+                            "bPaginate": false,
+                            "bLengthChange": false,
+                            "bFilter": true,
+                            "bSort": true,
+                            "bInfo": true,
+                            "bJQueryUI": true,
+                            "bDeferRender": true,
+                            "bAutoWidth": true,
+                            destroy: true,
+                            scrollY: "400px",
+                            "iDisplayLength": 20,
+                            data: dato
+                        });
+                    }
+
+                    $('#divModalLupaDH').dialog('open');
+
+                    $('#tablaModalDH').DataTable().columns.adjust().draw();
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error durante el listado. " +
+                        "Inténtelo de nuevo más tarde.");
+                }
+            });
+
+            $('#divModalLupaDH').dialog({
+                autoOpen: false,
+                modal: true,
+                width: 500,
+                height: 600,
+                show: {
+                    effect: "fade",
+                    duration: 300
+                },
+                hide: {
+                    effect: "fade",
+                    duration: 300
+                },
+                open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("#divModalLupaDH").dialog('close'); }); }
+
+            });
+
+        }
+
+        $('#tablaModalDH tbody').on('click', 'tr', function () {
+
+            $('#' + idText).val($(this).children('td:nth-child(2)').html());
+
+            $('input').removeClass('errorBefore');
+            $('#divModalLupaDH ').dialog('close');
+
+            $('#' + idText).addClass('correcto');
+            setTimeout(function () {
+                $('#' + idText).removeClass('correcto');
+            }, 500);
+        });
+
+        var delay = (function () {
+            var timer = 0;
+            return function (callback, ms) {
+                clearTimeout(timer);
+                timer = setTimeout(callback, ms);
+            };
+        })();
+
+        function comprobarCodigo() {
+            var dato = $(this).val();
+
+            delay(function () {
+
+                if (!isNaN(dato) && dato != "") {
+                    $.ajax({
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        url: window.location.pathname + "/ComprobarCodigo",
+                        data: "{Codigo:'" + dato + "'}",
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.d[0].Id == -999) {
+                                $('#inputTrabId').val('');
+                                $('#inputTrabCod').addClass('errorBefore');
+                                $('#inputTrabNom').val($('[id$=LbCodNoValido]').text());
+                            } else {
+                                $('#inputTrabCod').removeClass('errorBefore');
+                                $('#inputTrabId').val(response.d[0].Id);
+                                $('#inputTrabNom').val(response.d[0].Nombre);
+
+                                $('#inputTrabCod, #inputTrabNom').addClass('correcto');
+                                setTimeout(function () {
+                                    $('#inputTrabCod, #inputTrabNom').removeClass('correcto');
+                                }, 500);
+                            }
+                        },
+                        error: function (a) {
+                            console.log("Se ha producido un error durante la comprobación del trabajador. Inténtelo de nuevo más tarde.");
+                        }
+                    });
+                } else if (dato == "") {
+                    $('#inputTrabNom').val('');
+                    $('#inputTrabId').val('');
+                    $('#inputTrabCod').removeClass('errorBefore');
+                } else {
+                    $('#inputTrabNom').val('');
+                    $('#inputTrabCod').addClass('errorBefore');
+                }
+                var ModalInputTraba = "";
+            }, 500);
+        }
+
+        function SegundaLupaTrabajadores() {
+            ModalInputTraba = $(this).prev().attr('id');
+
+            var table = $('#ModalTablaTraba').DataTable();
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: window.location.pathname + "/LupaTrabajadores",
+                data: "{AltaOMod:'" + ClaveActual + "'}",
+                dataType: "json",
+                success: function (response) {
+                    if (response.d.length > 0) {
+                        var str = '[';
+                        for (var i = 0; i < response.d.length; i++) {
+                            str += '["' + response.d[i].Id + '", "' + response.d[i].Codigo + '", "' + response.d[i].ApellidosyNombre + '"],';
+                        }
+                        str = str.substr(0, str.length - 1) + "]";
+                        var dato = $.parseJSON(str);
+                    }
+
+                    table.clear().draw();
+                    $('#ModalTablaTraba').DataTable({
+                        "aaSorting": [[0, "asc"]],
+                        "columnDefs": [{ "type": "numeric-comma", targets: 0 }, { "width": "10%", "targets": 0 }],
+                        "language": currentLang,
+                        "bSortClasses": false,
+                        "bPaginate": false,
+                        "bLengthChange": false,
+                        "bFilter": true,
+                        "bSort": true,
+                        "bInfo": true,
+                        "bJQueryUI": true,
+                        "bDeferRender": true,
+                        "bAutoWidth": true,
+                        destroy: true,
+                        scrollY: "400px",
+                        "iDisplayLength": 20,
+                        data: dato
+                    });
+                },
+                error: function (result) {
+                    console.log("Se ha producido un error durante el listado. Inténtelo de nuevo más tarde.");
+                }
+            });
+
+            $('[id$=ModalDialogo]').dialog({
+                modal: true,
+                width: 500,
+                height: 600,
+                show: {
+                    effect: "fade",
+                    duration: 300
+                },
+                hide: {
+                    effect: "fade",
+                    duration: 300
+                },
+                open: function (event, ui) { $('.ui-widget-overlay').bind('click', function () { $("[id$=ModalDialogo]").dialog('close'); }); }
+
+            });
+
+        }
+
+        // CPCorreccion
+        function ComprobarCodigoIncidencia() {
+            var delay = (function () {
+                var timer = 0;
+                return function (callback, ms) {
+                    clearTimeout(timer);
+                    timer = setTimeout(callback, ms);
+                };
+            })();
+
+            var dato = $(this).val();
+
+            delay(function () {
+
+                if (!isNaN(dato) && dato > 0) {
+                    $.ajax({
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        url: "CPCorreccion.aspx/ComprobarCodigoInci",
+                        data: "{CodInci:'" + dato + "'}",
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.d.Id == -999) {
+                                ClaveIncidencia = -1;
+                                $('#inputTrabId').val('');
+                                $('#creaCodInci').addClass('errorBefore');
+                                $('#creaNomInci').val($('[id$=LbCodNoValido]').text());
+                            } else {
+                                ClaveIncidencia = response.d.Id;
+                                $('#creaCodInci').removeClass('errorBefore');
+                                $('#creaNomInci').val(response.d.NombreIncidencia);
+
+                                $('#creaCodInci, #creaNomInci').addClass('correcto');
+                                setTimeout(function () {
+                                    $('#creaCodInci, #creaNomInci').removeClass('correcto');
+                                }, 500);
+                            }
+                        },
+                        error: function (a) {
+                            console.log("Se ha producido un error durante la comprobación de la incidencia. " +
+                                "Inténtelo de nuevo más tarde.");;
+                        }
+                    });
+                } else {
+                    $('#creaNomInci').val('');
+                    $('#creaCodInci').addClass('errorBefore');
+                }
+            }, 500);
+        }
+
+
+        function existeEnArray(value, array) {
+            return array.indexOf(value) > -1;
+        }
+    </script>
+    <%-- ORIGINAL CP PORTAL <img id="imgLogo" style="display: none; height: 100%; left: 50%; opacity: 0.27; position: absolute; top: 0; transform: translateX(-50%); width: auto; max-width: 90%; z-index: -1;" />--%>
+    <%-- ZFSachs 19/09/2018 <img id="imgLogo" style="display: none; height: auto; left: 50%; opacity: 1; position: absolute; top: 0; transform: translateX(-50%); width: 100%; max-width: 100%; z-index: -1;" /> --%>
+    <%-- Matrici 20/09/2018 <img id="imgLogo" style="display: none; height: auto; left: 50%; opacity: .27; position: absolute; top: 12%; transform: translateX(-50%); width: 90%; max-width: 90%; z-index: -1;" /> --%>
+
+
+    <%--    <%
+        string _InstId = System.Configuration.ConfigurationManager.AppSettings["InstId"].ToString();
+
+        int IdInst = _mn != null ? _mn.login_datos.instalacion_datos.IdInstalacion : Convert.ToInt32(_InstId);
+
+        switch (IdInst)
+        {
+            case 111: %>
+    <img id="imgLogo" style="display: none; height: auto; left: 50%; opacity: 1; position: absolute; top: 60px; transform: translateX(-50%); width: 100%; max-width: 100%; z-index: 0;" />
+    <% break;     /*ZFSACHS*/
+
+        case 112: %>
+    <img id="imgLogo" style="display: none; height: 100%; left: 50%; opacity: 0.27; position: absolute; top: 10%; transform: translateX(-50%); width: 50%; max-width: 90%; z-index: 0;" />
+    <% break; /*MAIER*/
+        case 120: %>
+    <img id="imgLogo" style="display: none; height: 98%; left: 15%; opacity: 0.27; position: absolute; top: 2.5%; width: 70%; max-width: 90%; z-index: -1;" />
+    <% break; /*VESUV*/
+        default:  %>
+    <img id="imgLogo" style="display: none; height: 100%; left: 50%; opacity: 0.27; position: absolute; top: 60px; transform: translateX(-50%); width: auto; max-width: 90%; z-index: 0;" />
+    <% break;   /*ORIGINAL*/
+        }
+
+    %>--%>
+    <asp:Panel runat="server" Style="display: none;">
+        <!-- Label falta INTRODUCIR X -->
+        <asp:Label ID="LbFaltaCodigo" Text="Falta introducir el código" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaNombre" Text="Falta introducir el nombre" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaTitulo" Text="Falta introducir el título" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaFecha" Text="Falta introducir la fecha" runat="server"></asp:Label>
+        <asp:Label ID="LbInputVacio" Text="Falta por introducir" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaDescripcion" Text="Falta introducir la descripción" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaCodigoPostal" Text="Falta introducir el código postal" runat="server"></asp:Label>
+        <!-- CPOSTALES   -->
+        <asp:Label ID="LbFaltaPoblacion" Text="Falta introducir la población" runat="server"></asp:Label>
+        <!-- POBLACIONES -->
+
+        <!-- label falta SELECCIONAR X -->
+        <asp:Label ID="LbFaltaSelecInci" Text="Falta seleccionar la incidencia" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaSelecTrab" Text="Falta seleccionar el Trabajador" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaSelecLuga" Text="Falta seleccionar el lugar" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaSeleccion" Text="Falta seleccionar" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaSelecDiv1" Text="Falta seleccionar sección" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaSelecCtrt" Text="Falta seleccionar contrato" runat="server"></asp:Label>
+        <asp:Label ID="LbFaltaSelecPues" Text="Falta seleccionar puesto" runat="server"></asp:Label>
+
+        <!-- Label ventana modal -->
+        <asp:Label ID="LbEliminar" Text="Eliminar" runat="server"></asp:Label>
+        <asp:Label ID="LbCancelar" Text="Cancelar" runat="server"></asp:Label>
+        <asp:Label ID="LbBusqueda" Text="Búsqueda" runat="server"></asp:Label>
+        <asp:Label ID="LbBuscar" Text="Buscar" runat="server"></asp:Label>
+        <asp:Label ID="LbInsertar" Text="Insertar" runat="server"></asp:Label>
+        <asp:Label ID="LbActualizar" Text="Actualizar" runat="server"></asp:Label>
+        <asp:Label ID="LbAsignar" Text="Asignar" runat="server"></asp:Label>
+        <asp:Label ID="LbSi" Text="Sí" runat="server"></asp:Label>
+        <asp:Label ID="LbNo" Text="No" runat="server"></asp:Label>
+        <asp:Label ID="LbConfirmar" Text="Confirmar" runat="server"></asp:Label>
+        <asp:Label ID="LbEditar" Text="Editar" runat="server"></asp:Label>
+        <asp:Label ID="LbCerrar" Text="Cerrar" runat="server"></asp:Label>
+        <asp:Label ID="LbAvanzada" Text="Avanzada" runat="server"></asp:Label>
+
+        <!-- Label Existe X -->
+        <asp:Label ID="LbCodigoExiste" Text="El código ya existe" runat="server"></asp:Label>
+        <asp:Label ID="LbNombreExiste" Text="El nombre ya existe" runat="server"></asp:Label>
+        <asp:Label ID="LbTituloExiste" Text="El título ya existe" runat="server"></asp:Label>
+        <asp:Label ID="LbAnioExiste" Text="El año ya existe" runat="server"></asp:Label>
+        <asp:Label ID="LbInciExiste" Text="La incidencia ya existe" runat="server"></asp:Label>
+        <asp:Label ID="LbInstalaExiste" Text="La instalación ya existe" runat="server"></asp:Label>
+        <asp:Label ID="LbValorExiste" Text="Estos valores ya existen" runat="server"></asp:Label>
+        <asp:Label ID="LbFechasSolapadas" Text="Fechas solapadas" runat="server"></asp:Label>
+        <asp:Label ID="LbDesdeMayorHasta" Text="Desde > Hasta" runat="server"></asp:Label>
+
+        <!-- Maximo 1 caracter TARBAJADORES IT -->
+        <asp:Label ID="LbMax1Caracter" Text="Máximo 1 carácter" runat="server"></asp:Label>
+
+        <!-- Idioma datatables -->
+        <asp:Label ID="LbIdiomaPlugin" Text="IdiomaPlugin" runat="server"></asp:Label>
+
+
+        <!-- Labels Mantenimientos -->
+        <asp:Label ID="LbCodigo" Text="Código" runat="server"></asp:Label>
+        <asp:Label ID="LbNombre" Text="Nombre" runat="server"></asp:Label>
+        <asp:Label ID="LbNombreFichero" Text="Nombre Fichero" runat="server"></asp:Label>
+        <asp:Label ID="LbDescripcion" Text="Descripción" runat="server"></asp:Label>
+        <asp:Label ID="LbFecha" Text="Fecha" runat="server"></asp:Label>
+        <asp:Label ID="LbObservaciones" Text="Observaciones" runat="server"></asp:Label>
+        <asp:Label ID="LbIncidencia" Text="Incidencia" runat="server"></asp:Label>
+        <asp:Label ID="LbTrabajador" Text="Trabajador" runat="server"></asp:Label>
+        <asp:Label ID="LbCodNoValido" Text="Código no válido" runat="server"></asp:Label>
+
+        <!-- Tooltips Aceptar, Borrar, Añadir -->
+        <asp:Label ID="LbAceptar" Text="Aceptar" runat="server"></asp:Label>
+        <asp:Label ID="LbAnadir" Text="Añadir" runat="server"></asp:Label>
+        <asp:Label ID="LbGenera" Text="Generar" runat="server"></asp:Label>
+        <asp:Label ID="LbBorreM" Text="Borre Rango" runat="server"></asp:Label>
+
+
+    </asp:Panel>
+    <script type="text/javascript">
+        var _tiempoTimeOut = 0;
+        var _sesionPerdida = false;
+
+        $(document).ready(function () {
+            $(document).tooltip({
+                track: true
+            });
+
+            //$('[id$=spinner]').css("text-align", "center");
+
+            //var spinner = Spinners.create('[id$=spinner]', {
+            //    radius: 34,
+            //    height: 21,
+            //    width: 6.5,
+            //    dashes: 70,
+            //    opacity: 0.39,
+            //    padding: 4,
+            //    rotation: 100,
+            //    color: '#000000'
+            //}).play();
+
+            //$(document).ajaxStart(function () {
+            //    $('[id$=backgroundElement]').css('z-index', '1000');
+            //    $('[id$=spinner]').show();
+            //}).ajaxStop(function () {
+            //    $('[id$=spinner]').hide();
+            //    $('[id$=backgroundElement]').css('z-index', '-1000');
+            //}).ajaxError(function () {
+            //    $('[id$=spinner]').hide();
+            //    $('[id$=backgroundElement]').css('z-index', '-1000');
+            //});
+
+            SesionInactiva();
+
+            $('input[type=text]').keypress(function (e) {
+                if (e.keyCode == 13) {
+                    e.preventDefault();
+                }
+            });
+
+            $('[id$=ImgLeng]').click(function () {
+                if ($('#menuLenguajes').is(':visible')) {
+                    $('#menuLenguajes').stop(true, true).fadeOut({ duration: 400, queue: false }).hide("slide", { direction: "right" }, 800);
+                } else {
+                    $('#menuLenguajes').stop(true, true).fadeIn({ duration: 1000, queue: false }).css('display', 'none').show("slide", { direction: "right" }, 800);
+                }
+            });
+
+            $('[id$=ImgHO], [id$=ImgCP], [id$=ImgPO], [id$=ImgSE]').click(function () {
+                Tools.eraseCookie("MenuCP");
+            });
+
+            $('[id$=ImgAtras]').click(function () {
+                if (window.location.href.toUpperCase().indexOf("MENU.ASPX") == -1) {
+                    window.location.href = "/Asp/Modulos/Menu/Menu.aspx";
+                }
+            });
+
+            $('.LbCodigo').text($('[id$=LbCodigo]').text());
+            $('.LbNombre').text($('[id$=LbNombre]').text());
+            $('.LbFecha').text($('[id$=LbFecha]').text());
+            $('.LbDescripcion').text($('[id$=LbDescripcion]').text());
+            $('.LbObservaciones').text($('[id$=LbObservaciones]').text());
+            $('.LbIncidencia').text($('[id$=LbIncidencia]').text());
+            $('.LbTrabajador').text($('[id$=LbTrabajador]').text());
+
+            $('#imgAnadir').prop('title', $('[id$=LbAnadir]').text());
+            $('#imgGenera').prop('title', $('[id$=LbGenera]').text());
+            $('#imgValidar').prop('title', $('[id$=LbAceptar]').text());
+            $('#imgBorrar').prop('title', $('[id$=LbEliminar]').text());
+            $('#imgCancelar').prop('title', $('[id$=LbCancelar]').text());
+            $('#imgBorreM').prop('title', $('[id$=LbBorreM]').text());
+
+
+            $('.valComma').validar({ tipo: 'numcomma' });
+            $('.valNum').validar({ tipo: 'numerico' })
+            $('.valFecha').validar({ tipo: 'fecha' });
+            $('.valTelef').validar({ tipo: 'telefono' });
+            $('.valEmail').validar({ tipo: 'email' });
+            $('.valCpost').validar({ tipo: 'cpostal' });
+            $('.valTarjeta').validar({ tipo: 'tarjeta' });
+            $('.valTexto').validar({ tipo: 'texto' });
+            $('.valEmail').validar({ tipo: 'email' });
+            $('.valdni').validar({ tipo: 'dni' });
+
+            $('input').prop('autocomplete', 'off');
+
+
+
+
+
+
+            $('#ModalTablaTraba tbody').on('click', 'tr', function () {
+
+                $('#' + ModalInputTraba).val($(this).children('td:nth-child(2)').html());
+                $('#' + ModalInputTraba).removeClass('errorBefore');
+                $('[id$=ModalDialogo]').dialog('close');
+
+                $('#' + ModalInputTraba).addClass('correcto');
+                setTimeout(function () {
+                    $('#' + ModalInputTraba).removeClass('correcto');
+                }, 500);
+            });
+
+            setTimeout(function () {
+                //document.title = $('[id$=LbCabe]').text(); // + " - BerbaHR ";
+                if (typeof Application !== 'undefined') {
+                    document.title = Application.ProductName;
+                }
+            }, 300);
+
+        });
+
+        function SesionInactiva() {
+            var ruta = window.location.pathname.toLocaleLowerCase();
+            if (ruta != '/asp/modulos/' && ruta != '/asp/modulos/default.aspx') {
+                setInterval(function () {
+                    _tiempoTimeOut++;
+                    if (_tiempoTimeOut == <%=Timeout%>) {
+                        if ('<%= _mn != null ? _mn.login_datos.instalacion_datos.IdInstalacion.ToString() : "-1" %>' == '111') {
+                            window.location.replace("<%=System.Configuration.ConfigurationManager.AppSettings["DefaultPorDefecto"].ToString() %>");
+                        }
+
+                        _sesionPerdida = true;
+                        $('body *').off();
+
+                        $(document).click(function (e) {
+                            if (_sesionPerdida) {
+                                $('.SesionPerdida').show();
+                                e.preventDefault();
+                                $('body').css('overflow', 'hidden');
+
+                                $('#divDialogoSesion .action-group a').click(function () {
+                                    window.location.replace("<%=System.Configuration.ConfigurationManager.AppSettings["DefaultPorDefecto"].ToString() %>");
+                                });
+                                return false;
+                            }
+                        });
+                    }
+                }, 1000);
+            }
+
+            $(document).ajaxStart(function () {
+                _tiempoTimeOut = 0;
+            });
+        }
+    </script>
+
+</asp:Content>
+<%--<asp:Content ID="Content8" runat="server" ContentPlaceHolderID="ContentSessionStart">
+    <!-- Start Session Link -->
+    <asp:LinkButton ID="LnkInicioSesion" runat="server" OnClick="LnkInicioSesion_Click"
+        Text="Iniciar Sesión" />
+</asp:Content>--%>
+<asp:Content ID="Content7" runat="server" ContentPlaceHolderID="ContentUser">
+    <!-- User Data -->
+    <%--<asp:Label ID="Label3" runat="server" Text="Usuario:"></asp:Label>--%>
+</asp:Content>
+<%--<asp:Content ID="Content4" runat="server" ContentPlaceHolderID="ContentTitle">
+    <!-- Title -->
+    <div style="vertical-align: middle">
+        <h1>
+            <asp:Table ID="Table2" runat="server" Width="100%" CellPadding="0" CellSpacing="0">
+                <asp:TableRow>
+                    <asp:TableCell Width="12px">
+                        <asp:Image ID="Image3" runat="server" ImageUrl="~/css/images/title.gif" />
+                    </asp:TableCell>
+                    <asp:TableCell>
+                        <asp:Label ID="LbTitulo" runat="server" Text="Pantalla de inicio" Width="400px"></asp:Label>
+                    </asp:TableCell>
+                </asp:TableRow>
+            </asp:Table>
+        </h1>
+    </div>
+</asp:Content>--%>
+<%--<asp:Content ID="Content3" runat="server" ContentPlaceHolderID="ContentMenu">
+    <!-- Menu -->
+    <div id="md_menu_disable" class="div_menu">
+        <asp:Repeater ID="RptMenu" runat="server">
+            <ItemTemplate>
+                <%# DataBinder.Eval(Container.DataItem, "Texto") %>
+            </ItemTemplate>
+        </asp:Repeater>
+    </div>
+</asp:Content>
+<asp:Content ID="Content5" runat="server" ContentPlaceHolderID="ContentProgram">
+    <asp:Label ID="LbPrograma" runat="server"></asp:Label>
+</asp:Content>
+<asp:Content ID="Content6" runat="server" ContentPlaceHolderID="ContentActivity">
+    <asp:Label ID="LbActividad" runat="server"></asp:Label>
+</asp:Content>--%>
+<asp:Content ID="Content2" runat="server" ContentPlaceHolderID="ScriptContainer">
+    <%--<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.5.6/css/buttons.dataTables.min.css"/>--%>
+    <!-- Container donde van los scripts -->
+    <asp:ScriptManager ID="ScriptManager1" runat="server" EnableScriptGlobalization="true"
+        EnableScriptLocalization="false" EnableHistory="true" LoadScriptsBeforeUI="true">
+        <Scripts>
+            <%--<asp:ScriptReference Path="~/js/jQueryRotate.js" />--%>
+            <%--<asp:ScriptReference Path="~/js/jquery-1.2.6.min.js" />--%>
+            <asp:ScriptReference Path="~/js/jquery-1.11.2.min.js" />
+            <asp:ScriptReference Path="~/js/jquery-ui-1.11.4/jquery-ui.min.js" />
+            <%--<asp:ScriptReference Path="~/js/jquery.tablesorter.min.js" />
+            <asp:ScriptReference Path="~/js/jquery.tablesorter.widgets.min.js" />--%>
+            <asp:ScriptReference Path="~/js/dataTables.js" />
+            <asp:ScriptReference Path="~/js/dataTables.tableTools.js" />
+            <asp:ScriptReference Path="~/js/dataTables.numeric-comma.js" />
+
+            <asp:ScriptReference Path="~/js/jqueryEditor.js" />
+            <asp:ScriptReference Path="~/js/dataTablesEditor.js" />
+
+
+            <asp:ScriptReference Path="../js/inspiniaPlugins/DataTablesFull/Buttons-1.5.4/js/dataTables.buttons.min.js" />
+            <asp:ScriptReference Path="../js/inspiniaPlugins/DataTablesFull/Buttons-1.5.4/js/buttons.html5.min.js" />
+            <asp:ScriptReference Path="../js/inspiniaPlugins/DataTablesFull/Buttons-1.5.4/js/buttons.print.min.js" />
+            <asp:ScriptReference Path="../js/inspiniaPlugins/DataTablesFull/JSZip-2.5.0/jszip.min.js" />
+            <asp:ScriptReference Path="../js/inspiniaPlugins/DataTablesFull/pdfmake-0.1.36/pdfmake.min.js" />
+            <asp:ScriptReference Path="../js/inspiniaPlugins/DataTablesFull/pdfmake-0.1.36/vfs_fonts.js" />
+
+
+
+            <asp:ScriptReference Path="~/js/validarInput.js" />
+            <asp:ScriptReference Path="~/js/date-eu.js" />
+            <asp:ScriptReference Path="~/js/pluginIdioma.js" />
+            <%--<asp:ScriptReference Path="~/js/js.js" />--%>
+        </Scripts>
+    </asp:ScriptManager>
+    <!-- Con esto sacamos un modal pop up de cargando cada vez que se realiza en la 
+    pagina una petición asíncrona -->
+
+    <script type="text/javascript" language="javascript">
+        // CAPTURA EVENTOS
+        Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(beginRequest);
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(endRequest);
+
+        function beginRequest(sender, args) {
+
+            $find('ctl00_ctl00_ScriptContainer_ModalProgress').show();
+        }
+
+        function endRequest(sender, args) {
+            $find('ctl00_ctl00_ScriptContainer_ModalProgress').hide();
+        }
+    </script>
+
+    <cc1:ModalPopupExtender ID="ModalProgress" runat="server" TargetControlID="spinner"
+        PopupControlID="spinner">
+    </cc1:ModalPopupExtender>
+    <asp:Panel ID="spinner" runat="server" Style="display: none; z-index: 2; top: 30%!important; left: 45%!important;">
+    </asp:Panel>
+</asp:Content>
+<asp:Content ID="Content1" runat="server" ContentPlaceHolderID="ContentMain">
+    <!-- Main -->
+    <asp:ContentPlaceHolder ID="Main" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content ID="Content9" runat="server" ContentPlaceHolderID="ContentMainNoUpdate">
+    <!-- Main -->
+    <asp:ContentPlaceHolder ID="MainNoUpdate" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>

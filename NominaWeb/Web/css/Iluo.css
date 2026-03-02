@@ -1,0 +1,322 @@
+﻿table#tablaPrensa, table#tablaLinea, table#tablaPacking, table#tablaMantenimiento, table#tablaAlmacen, table#tablaCalidad {
+    box-sizing: border-box;
+    border-collapse: separate;
+    border-spacing: 1.25px !important;
+    empty-cells: hide;
+    table-layout: fixed;
+    margin: 1em auto;
+}
+
+table#tablaLinea, table#tablaPacking, table#tablaMantenimiento, table#tablaAlmacen, table#tablaCalidad {
+    margin: 1em auto;
+}
+
+/*Para hacer cabecera fixed*/
+#header-fixed-1,#header-fixed-2,#header-fixed-3,#header-fixed-4{
+    position: fixed;
+    top: 0px;
+    display: none;
+    background-color: white;
+    z-index: 12;
+    box-sizing: border-box;
+    border-collapse: separate;
+    border-spacing: 1.25px !important;
+    empty-cells: hide;
+    table-layout: fixed;
+    margin: 1em;
+}
+
+#header-fixed-2 {
+    top:125px;
+    left:108px;
+    
+}
+
+#header-fixed-3 {
+    top: 125px;
+    left: 108px;
+}
+
+#header-fixed-4 {
+    top: 125px;
+    left: 108px;
+}
+
+table#tablaPrensa tr, th, thead td, table#tablaLinea tr, th, thead td, table#tablaPacking tr, th, thead td, table#tablaMantenimiento tr, th, thead td, table#tablaAlmacen tr, th, thead td, table#tablaCalidad tr, th, thead td {
+    border: 1px solid black;
+}
+
+    table#tablaPrensa tr:nth-child(1) th:nth-child(1), table#tablaLinea tr:nth-child(1) th:nth-child(1), table#tablaPacking tr:nth-child(1) th:nth-child(1), table#tablaMantenimiento tr:nth-child(1) th:nth-child(1),
+    table#tablaAlmacen tr:nth-child(1) th:nth-child(1),
+    table#tablaCalidad tr:nth-child(1) th:nth-child(1),
+    #header-fixed-1 tr:nth-child(1) th:nth-child(1), #header-fixed-2 tr:nth-child(1) th:nth-child(1), #header-fixed-3 tr:nth-child(1) th:nth-child(1), #header-fixed-4 tr:nth-child(1) th:nth-child(1) {
+        min-width: 305px;
+        max-width: 375px;
+    }
+
+        table#tablaPrensa tr:nth-child(1) th:nth-child(1) img, table#tablaLinea tr:nth-child(1) th:nth-child(1) img, table#tablaPacking tr:nth-child(1) th:nth-child(1) img, table#tablaMantenimiento tr:nth-child(1) th:nth-child(1) img, table#tablaAlmacen tr:nth-child(1) th:nth-child(1) img, table#tablaCalidad tr:nth-child(1) th:nth-child(1) img, #header-fixed-1 tr:nth-child(1) th:nth-child(1) img, #header-fixed-2 tr:nth-child(1) th:nth-child(1) img, #header-fixed-3 tr:nth-child(1) th:nth-child(1) img, #header-fixed-4 tr:nth-child(1) th:nth-child(1) img {
+            position: relative;
+            top: 0px;
+            left: 92px;
+            width: 130px;
+            height: 113px;
+            margin-bottom: 10px;
+        }
+
+        table#tablaPrensa tr:nth-child(1) th:nth-child(1) div, table#tablaLinea tr:nth-child(1) th:nth-child(1) div, table#tablaPacking tr:nth-child(1) th:nth-child(1) div, table#tablaMantenimiento tr:nth-child(1) th:nth-child(1) div, table#tablaAlmacen tr:nth-child(1) th:nth-child(1) div, table#tablaCalidad tr:nth-child(1) th:nth-child(1) div, #header-fixed-1 tr:nth-child(1) th:nth-child(1) div, #header-fixed-2 tr:nth-child(1) th:nth-child(1) div, #header-fixed-3 tr:nth-child(1) th:nth-child(1) div, #header-fixed-4 tr:nth-child(1) th:nth-child(1) div {
+            font-size: 10px;
+            line-height: 2.5;
+            position: relative;
+            bottom: 0px;
+            left: 15px;
+        }
+  
+tr.recuentos th,tr.minimos th, tr.estaciones th, tr.turnos th{
+    text-indent:5px;
+}
+
+/*Span del porcentaje*/
+.tpc, span.minimo,td.recuento{
+    font-size: 8px;
+}
+
+
+
+thead th{max-width:20px;}
+
+/*Cabeceras giradas*/
+th.rotate {
+    /* Something you can count on */
+    height: 235px;
+    width: 20px;
+    white-space: nowrap;
+    cursor:pointer;
+}
+
+th.rotate > div {
+    transform:
+    /* Magic Numbers */
+    translate(0px, 115px)
+    /* 45 is really 360 - 45 */
+    rotate(-90deg);
+    width: 20px;
+}
+
+th.rotate > div > span {
+    font-size: 11px;
+    padding: 5px 10px;
+}
+
+table#tablaMantenimiento th.rotate {
+    /* Something you can count on */
+    height: 275px;
+    width: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+table#tablaMantenimiento th.rotate > div {
+    transform:
+    /* Magic Numbers */
+    translate(0px, 135px)
+    /* 45 is really 360 - 45 */
+    rotate(-90deg);
+    width: 20px;
+}
+
+table#tablaMantenimiento th.rotate > div > span {
+    font-size: 11px;
+    padding: 5px 10px;
+    text-overflow: ellipsis;
+}
+
+table#tablaAlmacen th.rotate {
+    /* Something you can count on */
+    height: 325px;
+    width: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+table#tablaAlmacen th.rotate > div {
+    transform:
+    /* Magic Numbers */
+    translate(0px, 160px)
+    /* 45 is really 360 - 45 */
+    rotate(-90deg);
+    width: 20px;
+}
+
+table#tablaAlmacen th.rotate > div > span {
+    font-size: 11px;
+    padding: 5px 10px;
+    text-overflow: ellipsis;
+}
+
+table#tablaPrensa tbody, table#tablaLinea tbody, table#tablaPacking tbody, table#tablaMantenimiento tbody, table#tablaAlmacen tbody, table#tablaCalidad tbody {
+    position: relative;
+    top: 15px;
+}
+
+table#tablaPrensa tfoot, table#tablaLinea tfoot, table#tablaPacking tfoot, table#tablaMantenimiento tfoot, table#tablaAlmacen tfoot, table#tablaCalidad tfoot {
+    position: relative;
+    top: 15px;
+}
+
+td {
+    text-align: center;
+    border: 0.5px solid white;
+    font-size: 11px;
+    border-radius: 3px;
+    width: 20px !important;
+    max-width:24px !important;
+    box-sizing: border-box;
+}
+
+    td.recuento {
+        width: 24px !important;
+    }
+
+table#tablaPrensa tbody th:nth-child(1), table#tablaLinea tbody th:nth-child(1), table#tablaPacking tbody th:nth-child(1), table#tablaMantenimiento tbody th:nth-child(1), table#tablaAlmacen tbody th:nth-child(1), table#tablaCalidad tbody th:nth-child(1) {
+    text-align: left;
+    border: 1px solid black;
+    text-overflow: clip;
+    min-width: 305px;
+    max-width: 375px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+td.label {
+    display: table-cell !important;
+}
+
+tbody td {
+    cursor: pointer;
+}
+
+td.minimo {
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    background-color: skyblue;
+}
+
+/*Para un efecto pulse cuando la evaluación está pendiente*/
+@keyframes Pulse {
+    0% {
+        box-shadow: inset 0 0 14px rgba(0,0,255,0.3);
+    }
+
+    10% {
+        box-shadow: inset 0 0 14px rgba(0,0,255,0.5);
+    }
+
+    20% {
+        box-shadow: inset 0 0 14px rgba(0,0,255,0.6);
+    }
+
+    50% {
+        box-shadow: inset 0 0 14px rgba(0,0,255,0.99);
+    }
+
+    100% {
+        box-shadow: inset 0 0 14px rgba(0,0,255,0.3);
+    }
+}
+
+.pulse {
+    animation: Pulse 3s infinite ease-in-out;
+}
+
+/*Colores para estaciones y 1,2,3,4*/
+:root {
+    --estacionBien-bg-color: lawngreen;
+    --estacionMal-bg-color: red;
+    --nivel1-bg-color: #86269B !important;
+    --nivel2-bg-color: #FF1493 !important;
+    --nivel3-bg-color: blue;
+    --nivel4-bg-color: green;
+}
+
+.estacion-bien {
+    background-color: lawngreen;
+    background-color: var(--estacionBien-bg-color);
+}
+
+.estacion-mal {
+    background-color: red;
+    background-color: var(--estacionMal-bg-color);
+}
+
+.label-danger, .btn-danger {
+    background-color: #86269B !important;
+    background-color: var(--nivel1-bg-color);
+}
+
+.label-warning, .btn-warning {
+    background-color: #FF1493 !important;
+    background-color: var(--nivel2-bg-color);
+}
+
+.btn-danger {
+    border-color: #86269B !important;
+}
+
+.btn-warning {
+    border-color: #FF1493 !important;
+}
+
+/*Tabla de Operarios*/
+/*#tablaMaestra{height:500px;}
+#tablaMaestra tr{height:50px;}*/
+
+#tablaMaestra tbody tr td:nth-child(1) {
+    text-align: left !important;
+}
+
+
+#tablaMaestra tbody tr.selected {
+    background-color: lightsteelblue !important;
+}
+
+/*Modal Update*/
+.campoVacio {
+    box-shadow: inset 0 0 2px rgba(255,0,0,0.6) !important;
+}
+
+.bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn) {
+    width: 175px !important;
+}
+
+#evaluador1 .btn.dropdown-toggle.btn-default {
+    padding: 1em !important;
+}
+
+#evaluador2 .btn.dropdown-toggle.btn-default {
+    padding: 1em !important;
+}
+
+#evaluador1 .btn.dropdown-toggle.bs-placeholder.btn-default {
+    padding: 1em !important;
+}
+
+#evaluador2 .btn.dropdown-toggle.bs-placeholder.btn-default {
+    padding: 1em !important;
+}
+
+#cancelarEval {
+    background-color: #ed5565 !important;
+    border-color: #ed5565 !important;
+}
+
+#fontSel {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+}
+
+.corto{text-indent:-999999999999999px;}
+

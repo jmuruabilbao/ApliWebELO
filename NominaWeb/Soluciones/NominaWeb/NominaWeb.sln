@@ -1,0 +1,95 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32106.194
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Web", "..\..\Web\", "{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}"
+	ProjectSection(WebsiteProperties) = preProject
+		SccProjectName = ""
+		SccAuxPath = ""
+		SccLocalPath = ""
+		SccProvider = ""
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.7.2"
+		ProjectReferences = "{232e051f-d015-4553-b785-b94611c2008f}|NominaWeb.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/Web"
+		Debug.AspNetCompiler.PhysicalPath = "..\..\Web\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\Web\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/Web"
+		Release.AspNetCompiler.PhysicalPath = "..\..\Web\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\Web\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "51701"
+		SlnRelativePath = "..\..\Web\"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NominaWeb", "..\..\Negocio\NominaWeb\NominaWeb.csproj", "{232E051F-D015-4553-B785-B94611C2008F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		CD_ROM|Any CPU = CD_ROM|Any CPU
+		CD_ROM|x86 = CD_ROM|x86
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		DVD-5|Any CPU = DVD-5|Any CPU
+		DVD-5|x86 = DVD-5|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+		SingleImage|Any CPU = SingleImage|Any CPU
+		SingleImage|x86 = SingleImage|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.CD_ROM|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.CD_ROM|Any CPU.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.CD_ROM|x86.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.CD_ROM|x86.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Debug|x86.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.DVD-5|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.DVD-5|Any CPU.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.DVD-5|x86.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.DVD-5|x86.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Release|x86.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.Release|x86.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.SingleImage|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.SingleImage|Any CPU.Build.0 = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.SingleImage|x86.ActiveCfg = Debug|Any CPU
+		{A1ACF87D-E641-4AC8-A3C8-A56C524C18D3}.SingleImage|x86.Build.0 = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.CD_ROM|Any CPU.ActiveCfg = Release|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.CD_ROM|Any CPU.Build.0 = Release|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.CD_ROM|x86.ActiveCfg = Release|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.CD_ROM|x86.Build.0 = Release|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.Debug|x86.Build.0 = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.DVD-5|Any CPU.ActiveCfg = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.DVD-5|Any CPU.Build.0 = Debug|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.DVD-5|x86.ActiveCfg = Debug|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.DVD-5|x86.Build.0 = Debug|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.Release|x86.ActiveCfg = Release|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.Release|x86.Build.0 = Release|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.SingleImage|Any CPU.ActiveCfg = Release|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.SingleImage|Any CPU.Build.0 = Release|Any CPU
+		{232E051F-D015-4553-B785-B94611C2008F}.SingleImage|x86.ActiveCfg = Release|x86
+		{232E051F-D015-4553-B785-B94611C2008F}.SingleImage|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E6614206-BC09-49EA-B8D1-216EF27EC403}
+	EndGlobalSection
+EndGlobal

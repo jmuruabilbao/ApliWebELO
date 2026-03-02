@@ -1,0 +1,18 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="NominaWeb.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="CryptoProvider" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Rijndael</Value>
+    </Setting>
+    <Setting Name="CryptoIV" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">cadenaIVAige9182</Value>
+    </Setting>
+    <Setting Name="CryptoKey" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">cadenaKEYAige918</Value>
+    </Setting>
+    <Setting Name="NominaWeb_WsNomina_NominaWs" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://localhost:13100/ApliWebWs.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
