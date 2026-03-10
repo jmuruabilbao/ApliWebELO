@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NominaWeb;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 namespace NominaWeb
@@ -119,7 +120,7 @@ namespace NominaWeb
 
         public List<string> CargarTablas(ManagerNomina _mn)
         {
-            List<String> nombres = new List<String>();
+            List<string> nombres = new List<string>();
             string Conecta = _mn.login_datos.instalacion_datos.Conexion;
             string Comando = @" SELECT 
                                     t.name AS Tabla
@@ -172,7 +173,111 @@ namespace NominaWeb
         {
             List<Dictionary<string, object>> datos = new List<Dictionary<string, object>>();
             string Conecta = _mn.login_datos.instalacion_datos.Conexion;
-            string Comando = $"SELECT * FROM {nombreTabla} WHERE {where};";
+            string Comando = Comando = $"SELECT * FROM {nombreTabla} WHERE {where};";
+
+            if (where == "")
+            {
+                Comando = $"SELECT * FROM {nombreTabla};";
+            }
+
+            SqlConnection Conexion = new SqlConnection(Conecta);
+            Conexion.Open();
+            SqlCommand EstaInst = new SqlCommand(Comando, Conexion);
+            SqlDataReader data = EstaInst.ExecuteReader();
+            if (data.HasRows)
+            {
+                while (data.Read())
+                {
+                    var fila = new Dictionary<string, object>();
+                    for (int i = 0; i < data.FieldCount; i++)
+                    {
+                        fila[data.GetName(i)] = data[i];
+                    }
+                    datos.Add(fila);
+                }
+            }
+            Conexion.Close();
+            return datos;
+        }
+
+        public List<Dictionary<string, object>> selectSeleccionado(ManagerNomina _mn, string nombreTabla, string select, string where)
+        {
+            List<Dictionary<string, object>> datos = new List<Dictionary<string, object>>();
+            List<RelaTab> relaciones = new RelaTab().GetRelaciones(_mn);
+            string Conecta = _mn.login_datos.instalacion_datos.Conexion;
+            string Comando = "";
+
+            foreach (var relacion in relaciones)
+            {
+                if (select.Contains(relacion.buscar))
+                {
+                    select = select.Replace(relacion.buscar, relacion.sustituir);
+                    nombreTabla += "\n" + relacion.relacion + "\n";
+                }
+            }
+
+            if (select == "")
+            {
+                select = "*";
+            }
+            if (where == "")
+            {
+                Comando = $"SELECT {select} FROM {nombreTabla};";
+            }
+            else
+            {
+                Comando = $"SELECT {select} FROM {nombreTabla} WHERE {where};";
+            }
+
+
+            SqlConnection Conexion = new SqlConnection(Conecta);
+            Conexion.Open();
+            SqlCommand EstaInst = new SqlCommand(Comando, Conexion);
+            SqlDataReader data = EstaInst.ExecuteReader();
+            if (data.HasRows)
+            {
+                while (data.Read())
+                {
+                    var fila = new Dictionary<string, object>();
+                    for (int i = 0; i < data.FieldCount; i++)
+                    {
+                        fila[data.GetName(i)] = data[i];
+                    }
+                    datos.Add(fila);
+                }
+            }
+            Conexion.Close();
+            return datos;
+        }
+
+        public List<Dictionary<string, object>> selectPersonalizado(ManagerNomina _mn, string contenido)
+        {
+            List<Dictionary<string, object>> datos = new List<Dictionary<string, object>>();
+            List<RelaTab> relaciones = new RelaTab().GetRelaciones(_mn);
+            string Conecta = _mn.login_datos.instalacion_datos.Conexion;
+            
+
+            foreach (var relacion in relaciones)
+            {
+                if (contenido.Contains(relacion.buscar))
+                {
+                    contenido = contenido.Replace(relacion.buscar, relacion.sustituir);
+                    if (contenido.Contains("where"))
+                    {
+                        contenido = contenido.Replace("where", relacion.relacion + "\nwhere");
+                    }
+                    else if (contenido.Contains("order by"))
+                    {
+                        contenido = contenido.Replace("order by", relacion.relacion + "\norder by");
+                    }
+                    else
+                    {
+                        contenido += "\n" + relacion.relacion;
+                    }
+                }
+            }
+            
+            string Comando = contenido;
 
             SqlConnection Conexion = new SqlConnection(Conecta);
             Conexion.Open();

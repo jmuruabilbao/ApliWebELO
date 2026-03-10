@@ -4,69 +4,176 @@
 
 <style>
 
-    #divider {
-        height: 100px;
-    }
+    /* ====== RESET SUAVE ====== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
 
-    #contenedorPrincipal{
-        display: flex;
-        justify-content: space-around;
-    }
+/* ====== ESPACIADOR SUPERIOR ====== */
+#divider {
+    height: 60px;
+}
 
-    #contenedorTablas, #contenedorInsert{
-        padding: 10px;
-        height: 425px;
-        width: 300px;
-        border: 1px solid black;
-        border-radius: 10px;
-    }
+/* ====== CONTENEDOR PRINCIPAL ====== */
+#contenedorPrincipal {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: flex-start;
+}
 
-    #ddlTablas{
-        margin: 10px;
-        height: 400px;
-        overflow-y: auto;
-    }
+/* ====== TARJETAS ====== */
+#contenedorTablas,
+#contenedorInsert {
+    background: white;
+    padding: 20px;
+    height: 450px;
+    width: 350px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
 
-    .itemTabla{
-        background: lightgrey;
-        border: 1px solid black;
-        border-collapse: collapse;
-        padding: 5px;
-        display: block;
-    }
+#contenedorInsert {
+    display: flex;
+    flex-direction: column;
+}
 
-    .textoTabla{
-        padding: 10px;
-        margin: 0 0 2px 0;
-    }
+/* ====== BOTÓN CARGAR ====== */
+#btnCargar {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
 
-    .textoTabla:hover{
-        background: grey;
-        cursor: pointer;
-    }
+#btnCargar:hover {
+    background: #2563eb;
+}
 
-    .itemCampo{
-        background: #f0f0f0;
-        border: 1px solid black;
-        border-collapse: collapse;
-        padding: 2px;
-        display: block;
-    }
+/* ====== LISTADO TABLAS ====== */
+#ddlTablas {
+    margin-top: 15px;
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-right: 5px;
+}
 
-    .itemCampo:hover{
-        background: grey;
-        cursor: pointer;
-    }
+/* ====== ITEM TABLA ====== */
+.itemTabla {
+    margin-bottom: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
 
-    #whereTextArea{
-        width: 100%;
-        height: 100%;
-        resize: none;
-    }
+/* ====== TEXTO TABLA ====== */
+.textoTabla {
+    background: #e5e7eb;
+    padding: 10px 12px;
+    margin: 0;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
 
-    #generar {
-        margin-left: 65%;
-    }
+.textoTabla:hover {
+    background: #d1d5db;
+    cursor: pointer;
+}
+
+/* ====== CAMPOS ====== */
+.itemCampo {
+    background: #f9fafb;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-left: 3px solid #3b82f6;
+    transition: 0.2s ease;
+}
+
+.itemCampo:hover {
+    background: #e0f2fe;
+    cursor: pointer;
+}
+
+/* ====== TEXTAREA ====== */
+#whereTextArea {
+    width: 100%;
+    flex-grow: 1;
+    resize: none;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+#whereTextArea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ====== BOTON LIMPIAR ====== */
+#limpiar {
+    width: 70px;
+    margin-top: 10px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+    text-align: center;
+}
+
+#limpiar:hover {
+    background: #dc2626;
+}
+
+/* ====== SECCIÓN GENERAR ====== */
+#generar {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* ====== CHECKBOX ====== */
+#deleteCheckbox {
+    margin-left: 10px;
+    transform: scale(1.2);
+}
+
+/* ====== BOTÓN GENERAR ====== */
+#generarSQL {
+    margin-top: 10px;
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#generarSQL:hover {
+    background: #059669;
+}
+
+/* ====== MENSAJE INFORMAR ====== */
+#informar {
+    margin-top: 10px;
+    font-weight: 600;
+}
 
 </style>
  
@@ -78,6 +185,7 @@
         </div>
         <div id="contenedorInsert">
             <textarea id="whereTextArea"></textarea>
+            <button id="limpiar">Limpiar</button>
         </div>
     </div>
     <div id="generar">
@@ -91,11 +199,31 @@
 
     var tablaSelec = "";
 
+    $('[id$=spinner]').css("text-align", "center");
+
+    var spinner = Spinners.create('[id$=spinner]', {
+        radius: 34,
+        height: 21,
+        width: 6.5,
+        dashes: 70,
+        opacity: 0.39,
+        padding: 4,
+        rotation: 100,
+        color: '#000000'
+    }).play();
+
+
     $(document).ready(function () {
 
         $("#btnCargar").click(function (e) {
             e.preventDefault();
             cargarTablas();
+            $("#whereTextArea").val("");
+        });
+
+        $("#limpiar").click(function (e) {
+            e.preventDefault();
+            $("#whereTextArea").val("");
         });
 
         $("#generarSQL").click(function (e) {
@@ -105,6 +233,7 @@
             if (tablaSelec == "") {
                 $("#informar").text("Selecciona un campo").css("color", "blue");
             } else {
+                $('[id$=backgroundElement], [id$=spinner]').show();
                 whereSeleccionado(contenido);
             }
             
@@ -115,6 +244,7 @@
             var contenedor = texto.parent();
             var nombreTabla = contenedor.data("value");
             var extendido = texto.attr("extendido") === "true";
+            tablaSelec = nombreTabla;
 
             if (extendido) {
 
@@ -229,7 +359,7 @@
                 var contenidoInsert = "";
                 var deletear = $("#deleteCheckbox").is(":checked");
 
-                console.log(datos);
+                contenidoInsert += "SET IDENTITY_INSERT " + tablaSelec + " ON\n";
 
                 // recorrer todas las filas
                 datos.forEach(function (fila) {
@@ -242,29 +372,32 @@
                     for (var columna in fila) {
 
                         var valor = fila[columna];
-
                         if (valor == null) {
                             contenidoInsert += "NULL, ";
                         }
-                        else if (typeof valor === "number" || !isNaN(valor)) {
-                            if (valor == "") {
-                                contenidoInsert += "'', ";
-                            } else {
-                                contenidoInsert += valor + ", ";
-                            }
-                            
+                        else if (typeof valor === "number") {
+                            contenidoInsert += valor + ", ";
                         }
                         else {
-                            contenidoInsert += "'" + valor + "', ";
+                            if (valor.includes("Date(")) {
+                                var tiempoMili = parseInt(valor.match(/\(([^)]+)\)/)[1]);
+                                var fecha = new Date(tiempoMili);
+                                contenidoInsert += "CAST(N'" + fecha.toISOString() + "' AS DateTime), ";
+                            } else {
+                                contenidoInsert += "'" + valor + "', ";
+                            }
+                            
                         }
                     }
                     contenidoInsert = contenidoInsert.slice(0, -2);
                     contenidoInsert += ");\n";
                 });
-                console.log("Contenido Insert:\n" + contenidoInsert);
+                contenidoInsert += "SET IDENTITY_INSERT " + tablaSelec + " OFF";
                 generarSQL(contenidoInsert, deletear);
             },
             error: function (err) {
+                $().toastmessage('showErrorToast', '<%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "No tienes permisos de acceso.") %>');
+                $('[id$=backgroundElement], [id$=spinner]').hide();
                 console.log("Error:", err);
             }
         });
@@ -278,9 +411,23 @@
             data: JSON.stringify({ contenido: contenido, nombreTabla: tablaSelec, delete: deletear }),
             dataType: "json",
             success: function (response) {
+
+                // Redirige al archivo generado
+                window.location = response.d.replace("~", "");
+
                 $("#informar").text("El SQL se genero correctamente").css("color", "green");
+                $('[id$=backgroundElement], [id$=spinner]').hide();
+
+                $().toastmessage('showToast', {
+                    text: '<%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "Proceso terminado.") %>',
+                      sticky: false,
+                      position: 'top-right',
+                      type: 'success'
+                  });
             },
             error: function (err) {
+                $().toastmessage('showErrorToast', '<%=NominaWeb.ManagerNomina._elM.Traduce(_mn, "No tienes permisos de acceso.") %>');
+                $('[id$=backgroundElement], [id$=spinner]').hide();
                 console.log("Error:", err);
             }
         });

@@ -209,6 +209,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Admin\Actuvers.cs" />
+    <Compile Include="Admin\RelaTab.cs" />
     <Compile Include="Admin\Registro.cs" />
     <Compile Include="Admin\AuthHelper.cs" />
     <Compile Include="Admin\Crypto.cs" />

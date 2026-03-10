@@ -399,7 +399,7 @@ namespace NominaWeb
                                                   int id_elemento,
                                                   int id_paraDocumento)
         {
-            if (string.IsNullOrEmpty(RutaAComprobar) == false)
+            /*if (string.IsNullOrEmpty(RutaAComprobar) == false)
             {
                 // P.E. Carpeta Temporales: localizar la ruta
                 DirectoryInfo ElDirectorio = new DirectoryInfo(RutaAComprobar);
@@ -434,7 +434,7 @@ namespace NominaWeb
                     }
                 }
 
-            }
+            }*/
             return RutaAComprobar;
         }
 

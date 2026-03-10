@@ -244,7 +244,7 @@
             bottom: 85px;
         }
 
-        .lblEnviar {
+        .lblEnviar, .lblAcceso {
             background-color: #d3e7f6;
             border: 1px solid #88b7da;
             border-radius: 4px;
@@ -1465,6 +1465,7 @@
                             </p>
                             <div style="clear: both; padding-top: 8px; margin-bottom: 20px;">
                                 <asp:Label runat="server" Text="Confirmar" CssClass="lblEnviar" ID="btnEnviar"></asp:Label>
+                                <asp:Label runat="server" Text="Acceso" CssClass="lblAcceso" ID="btnAcceso"></asp:Label>
                             </div>
                             <p id="ppofi" style="clear: both;">
                                 <input type="checkbox" id="i_pofi" />
@@ -7508,6 +7509,15 @@
                         });
                     }
                 }
+            });
+
+            $('[id$=btnAcceso]').click(function () {
+                if (ClaveActual == -1) {
+                    $().toastmessage('showErrorToast', 'No hay trabajador seleccionado');
+                    return;
+                }
+                var url = '/Asp/Modulos/DefaultBerbaHR.aspx?US=' + ClaveActual;
+                window.open(url, '_blank');
             });
         }
 

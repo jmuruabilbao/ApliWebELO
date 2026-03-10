@@ -1,13 +1,11 @@
-﻿using System;
+﻿using NominaWeb;
+using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Data.SqlClient;
 using System.IO;
 using System.IO.Compression;
+using System.Text;
 using System.Web;
 using System.Web.Services;
-using NominaWeb;
 
 public partial class Asp_CreaInsert : NominaWebBase
 {
@@ -76,25 +74,37 @@ public partial class Asp_CreaInsert : NominaWebBase
     }
 
     [WebMethod(EnableSession = true)]
-    public static void generarComprimirSQL(string contenido, string nombreTabla, bool delete)
+    public static string generarComprimirSQL(string contenido, string nombreTabla, bool delete)
     {
         string rutaTemp = HttpContext.Current.Server.MapPath("~/Temp/");
+
         if (!Directory.Exists(rutaTemp))
             Directory.CreateDirectory(rutaTemp);
 
-        string rutaArchivo = Path.Combine(rutaTemp, "INSERT_" + nombreTabla + ".sql");
-        string archivoZip = Path.Combine(rutaTemp, "INSERT_" + nombreTabla + ".zip");
-
         if (delete)
         {
-            contenido = "DELETE FROM " + nombreTabla + ";\n" + contenido;
+            contenido = "DELETE FROM " + nombreTabla + ";" + Environment.NewLine + contenido;
         }
-        File.WriteAllText(rutaArchivo, contenido);
 
-        using (ZipArchive zip = ZipFile.Open(archivoZip, ZipArchiveMode.Create))
+        string nombreBase = "INSERT_" + nombreTabla;
+        string rutaZip = Path.Combine(rutaTemp, nombreBase + ".zip");
+
+        using (MemoryStream ms = new MemoryStream())
         {
-            zip.CreateEntryFromFile(rutaArchivo, Path.GetFileName(rutaArchivo));
+            using (ZipArchive zip = new ZipArchive(ms, ZipArchiveMode.Create, true))
+            {
+                var entry = zip.CreateEntry(nombreBase + ".sql");
+
+                using (StreamWriter writer = new StreamWriter(entry.Open(), Encoding.UTF8))
+                {
+                    writer.Write(contenido);
+                }
+            }
+
+            File.WriteAllBytes(rutaZip, ms.ToArray());
         }
-        File.Delete(rutaArchivo);
+
+        // 👇 devolvemos la ruta relativa
+        return "/Temp/" + nombreBase + ".zip";
     }
 }

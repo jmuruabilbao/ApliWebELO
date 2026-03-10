@@ -1386,6 +1386,37 @@ namespace NominaWeb
                 Contrasena = this.MNom.CryptoAige("E", Contrasena);
             }
 
+            int id;
+            if (string.IsNullOrEmpty(UsuarioExterno) == false && int.TryParse(UsuarioExterno, out id))
+            {
+                ManagerNomina _mnpaginainicio = new ManagerNomina();
+                _mnpaginainicio.login_datos = new Logines();
+                _mnpaginainicio.login_datos.instalacion_datos = new Instalaciones();
+                _mnpaginainicio.login_datos.instalacion_datos.IdInstalacion = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["InstId"].ToString());
+                _mnpaginainicio.login_datos.instalacion_datos.EmpresaEstad = 0;
+                _mnpaginainicio.login_datos.DIGITOS_EMPRESA = "6";
+                _mnpaginainicio.login_datos.DIGITOS_TRABAJADOR = "4";
+
+                Instalaciones _estaInstalacion = new Instalaciones().GetDatosInstalacionDesdeLogin(_mnpaginainicio, _mnpaginainicio.login_datos.instalacion_datos.IdInstalacion, "INICIO");
+                if (_estaInstalacion != null)
+                {
+                    _mnpaginainicio.login_datos.instalacion_datos = _estaInstalacion;
+                }
+                _mnpaginainicio.login_datos.Idioma_id = ManagerNomina.ID_IDIOMA_CASTELLANO;
+
+                List<Logines> _todosL = new Logines().ListaMaestroLogines(_mnpaginainicio, "");
+                if (_todosL.Count > 0)
+                {
+                    Logines _esteL = _todosL.Find(x => x.Trab_id == id);
+                    if (_esteL != null)
+                    {
+                        Login = _esteL.Login;
+                        Contrasena = this.MNom.CryptoAige("E", _esteL.Contrasena);
+                    }
+                }
+
+            }
+
             //    if (UsuarioExterno == "Pc6gRKSR3nHgUZWIGSZSnw==")  // Personal
             //    {
             //        Comando = "select top 1 login,contrasena from a_logines " +

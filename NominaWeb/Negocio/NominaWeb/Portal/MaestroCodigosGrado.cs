@@ -107,11 +107,11 @@ namespace NominaWeb
                              "t_maestrocodigosgrado.tipo_id, isnull(t_maestrotiposgrado.nombre,'') nombretipo," +
                              "t_maestrocodigosgrado.codigo, " +
                              "t_maestrocodigosgrado.nombre, " +
-                             "t_maestrocodigosgrado.escala_id, t_maestroescalas.nombre NOMBRESC,isnull(t_maestroescalas.valormaximo, 0) valormaximo, " +
+                             "t_maestrocodigosgrado.escala_id, 't_maestroescalas.nombre' NOMBRESC,0 valormaximo, " +
                              "t_maestrocodigosgrado.instalacion_id,t_maestrocodigosgrado.instalacionemp_id,t_maestrocodigosgrado.instalacioncent_id,t_maestrocodigosgrado.instalaciongrup_id " +
                        "from t_maestrocodigosgrado " +
                        "inner join t_maestrotiposgrado on t_maestrotiposgrado.id = t_maestrocodigosgrado.tipo_id " +
-                       "left join t_maestroescalas on t_maestroescalas.id = t_maestrocodigosgrado.escala_id " +
+                       //"left join t_maestroescalas on t_maestroescalas.id = t_maestrocodigosgrado.escala_id " +
                        "where t_maestrocodigosgrado.instalacion_id = '" + _mn.login_datos.instalacion_datos.IdInstalacion + "' " +
                        where + " " +
                        "and t_maestrocodigosgrado.instalacionemp_id  = '" + _mn.login_datos.instalacion_datos.EmpresaEstad + "' " +
